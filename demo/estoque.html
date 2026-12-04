@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="fogo">
+<head><meta name="publicado-para-ver" content="04/12/2026 12:47 (Brasília), GitHub Pages, commit 33ed77c">
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://raw.githubusercontent.com https://api.github.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Estoque e fichas técnicas · Pastel do Zappa</title>
+  <meta name="description" content="Estoque do Pastel do Zappa: insumos, reservas, consumo, perdas, compras e fichas técnicas.">
+  <meta name="theme-color" content="#19130f">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/anton-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/zappa.css">
+  <link rel="stylesheet" href="assets/css/ops.css">
+  <script src="assets/js/shell.js" defer></script>
+  <script src="assets/js/store.js" defer></script>
+  <script src="assets/js/ui.js" defer></script>
+  <script src="assets/js/estoque.js" defer></script>
+  <link rel="stylesheet" href="assets/css/premium.css">
+  <script src="assets/js/motion.js" defer></script>
+</head>
+<body class="ops-body" data-chrome="ops" data-role="gestao" data-title="Estoque e fichas técnicas · Pastel do Zappa">
+  <div class="demo-bar-slot" aria-hidden="true"></div>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <main class="container ops" id="conteudo">
+    <header class="ops-head">
+      <div>
+        <p class="eyebrow">Gestão · estoque</p>
+        <h1>O que entra, o que sai, o que sobra.</h1>
+        <p class="ops-head__sub">Físico, reservado e disponível · ficha técnica por produto · <span data-brand-name>Pastel do Zappa</span></p>
+      </div>
+      <div class="ops-actions">
+        <button class="btn btn--primary btn--sm" type="button" data-receive>Registrar compra</button>
+        <a class="btn btn--ghost btn--sm" href="financeiro.html?tenant=zappa">Custos no financeiro</a>
+      </div>
+    </header>
+
+    <section class="ops-kpis">
+      <div class="kpi"><span class="kpi__label">Valor em estoque</span><span class="kpi__value" data-kpi-value>…</span><span class="kpi__hint">custo médio × saldo</span></div>
+      <div class="kpi"><span class="kpi__label">Insumos críticos</span><span class="kpi__value" data-kpi-low>0</span><span class="kpi__hint">no mínimo ou abaixo</span></div>
+      <div class="kpi"><span class="kpi__label">Consumo hoje</span><span class="kpi__value" data-kpi-consumption>…</span><span class="kpi__hint">saídas por pedido</span></div>
+      <div class="kpi"><span class="kpi__label">Perdas</span><span class="kpi__value" data-kpi-waste>…</span><span class="kpi__hint">registradas hoje</span></div>
+      <div class="kpi kpi--accent"><span class="kpi__label">CMV médio</span><span class="kpi__value" data-kpi-cmv>…</span><span class="kpi__hint">custo / preço de venda</span></div>
+    </section>
+
+    <div class="tabs" role="tablist" aria-label="Seções do estoque">
+      <button class="tab" role="tab" aria-selected="true" data-tab="insumos">Insumos</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="fichas">Fichas técnicas</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="movimentos">Movimentações</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="compras">Compras e fornecedores</button>
+    </div>
+
+    <section class="ops-section" data-panel="insumos">
+      <div class="ops-section__head"><div><h2>Insumos e bebidas</h2><p class="ops-note">Reservado é o que já está comprometido com pedidos ativos.</p></div><span class="tag" data-stock-note>…</span></div>
+      <div class="table-wrap">
+        <table class="table"><thead><tr><th>Insumo</th><th class="num">Físico</th><th class="num">Reservado</th><th class="num">Disponível</th><th class="num">Mínimo</th><th class="num">Custo un.</th><th>Status</th><th></th></tr></thead><tbody data-stock></tbody></table>
+      </div>
+    </section>
+
+    <section class="ops-section hidden" data-panel="fichas">
+      <div class="ops-section__head"><div><h2>Ficha técnica</h2><p class="ops-note">Cada produto consome insumos por receita. O combo expande os componentes.</p></div><select class="select" data-recipe-select style="max-width:280px"></select></div>
+      <div class="grid-2" style="align-items:start">
+        <div class="panel"><div class="panel__head"><h3 data-recipe-title>Produto</h3><span class="tag" data-recipe-code>…</span></div><div class="panel__body" data-recipe-body></div></div>
+        <div class="panel"><div class="panel__head"><h3>Custo e margem</h3><span class="tag">servidor</span></div><div class="panel__body" data-recipe-cost></div></div>
+      </div>
+    </section>
+
+    <section class="ops-section hidden" data-panel="movimentos">
+      <div class="ops-section__head"><div><h2>Movimentações</h2><p class="ops-note">Entrada, saída, perda, ajuste e estorno com usuário e motivo.</p></div><div class="pill-row" data-move-filters><button class="pill is-active" type="button" data-move="todos">Todos</button><button class="pill" type="button" data-move="entrada">Entradas</button><button class="pill" type="button" data-move="saida">Saídas</button><button class="pill" type="button" data-move="perda">Perdas</button><button class="pill" type="button" data-move="ajuste">Ajustes</button></div></div>
+      <div class="table-wrap"><table class="table"><thead><tr><th>Quando</th><th>Tipo</th><th>Insumo</th><th class="num">Qtd</th><th class="num">Custo un.</th><th>Motivo</th><th>Quem</th></tr></thead><tbody data-moves></tbody></table></div>
+    </section>
+
+    <section class="ops-section hidden" data-panel="compras">
+      <div class="ops-section__head"><div><h2>Compra e recebimento</h2><p class="ops-note">Registrar entrada atualiza saldo, custo médio e valor de estoque.</p></div></div>
+      <div class="grid-2" style="align-items:start">
+        <form class="panel" data-purchase-form>
+          <div class="panel__head"><h3>Nova entrada</h3></div>
+          <div class="panel__body stack">
+            <label class="field"><span class="field__label">Insumo</span><select class="select" id="buy-ingredient"></select></label>
+            <div class="field-row"><div class="field"><label for="buy-qty">Quantidade</label><input class="input" id="buy-qty" type="number" min="0.01" step="0.01" value="1"></div><div class="field"><label for="buy-cost">Custo unitário</label><input class="input" id="buy-cost" type="number" min="0" step="0.01" value="0"></div></div>
+            <label class="field"><span class="field__label">Fornecedor</span><select class="select" id="buy-supplier"></select></label>
+            <label class="field"><span class="field__label">Nota ou observação</span><input class="input" id="buy-note" placeholder="NF, lote, validade"></label>
+            <button class="btn btn--primary" type="submit">Registrar entrada</button>
+          </div>
+        </form>
+        <div class="panel"><div class="panel__head"><h3>Fornecedores</h3><span class="tag">demo</span></div><div class="panel__body" data-suppliers></div><p class="hint mt-2">Nomes, telefones e notas são sintéticos. Nenhuma compra real é feita.</p></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="fogo">
+<head><meta name="publicado-para-ver" content="04/12/2026 12:47 (Brasília), GitHub Pages, commit 33ed77c">
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://raw.githubusercontent.com https://api.github.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Financeiro e conciliação · Pastel do Zappa</title>
+  <meta name="description" content="Financeiro do Pastel do Zappa: vendas, recebidos, taxas, CMV, despesas, estornos e conciliação.">
+  <meta name="theme-color" content="#19130f">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/anton-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/zappa.css">
+  <link rel="stylesheet" href="assets/css/ops.css">
+  <script src="assets/js/shell.js" defer></script>
+  <script src="assets/js/store.js" defer></script>
+  <script src="assets/js/ui.js" defer></script>
+  <script src="assets/js/financeiro.js" defer></script>
+  <link rel="stylesheet" href="assets/css/premium.css">
+  <script src="assets/js/motion.js" defer></script>
+</head>
+<body class="ops-body" data-chrome="ops" data-role="gestao" data-title="Financeiro e conciliação · Pastel do Zappa">
+  <div class="demo-bar-slot" aria-hidden="true"></div>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <main class="container ops" id="conteudo">
+    <header class="ops-head">
+      <div>
+        <p class="eyebrow">Gestão · financeiro</p>
+        <h1>Faturamento não é lucro.</h1>
+        <p class="ops-head__sub">Pedido, pagamento, taxa, CMV e despesa separados · conciliação com trilha</p>
+      </div>
+      <div class="ops-actions">
+        <div class="pill-row" role="group" aria-label="Período">
+          <button class="pill is-active" type="button" data-period="1">24h</button>
+          <button class="pill" type="button" data-period="7">7 dias</button>
+          <button class="pill" type="button" data-period="30">30 dias</button>
+        </div>
+        <button class="btn btn--ghost btn--sm" type="button" data-add-expense>Lançar despesa</button>
+        <button class="btn btn--dark btn--sm" type="button" data-export>Exportar CSV</button>
+      </div>
+    </header>
+
+    <section class="ops-kpis">
+      <div class="kpi"><span class="kpi__label">Vendas confirmadas</span><span class="kpi__value" data-kpi-gross>…</span><span class="kpi__hint">sem cancelados</span></div>
+      <div class="kpi kpi--accent"><span class="kpi__label">Recebido</span><span class="kpi__value" data-kpi-received>…</span><span class="kpi__hint">pago ou reembolsado parcial</span></div>
+      <div class="kpi"><span class="kpi__label">A receber</span><span class="kpi__value" data-kpi-receivable>…</span><span class="kpi__hint">Pix pendente e na entrega</span></div>
+      <div class="kpi"><span class="kpi__label">CMV</span><span class="kpi__value" data-kpi-cmv>…</span><span class="kpi__hint">custo dos itens vendidos</span></div>
+      <div class="kpi"><span class="kpi__label">Resultado estimado</span><span class="kpi__value" data-kpi-result>…</span><span class="kpi__hint">contribuição − despesas</span></div>
+    </section>
+
+    <section class="panel mt-2">
+      <div class="panel__head"><h2>Da venda ao resultado</h2><span class="tag" data-waterfall-label>24h</span></div>
+      <div class="panel__body">
+        <div class="waterfall" data-waterfall aria-label="Receita, custos, despesas e resultado"></div>
+        <p class="hint mt-2">A altura mostra o impacto no resultado. A venda bruta não é lucro; o CMV e as despesas entram no caminho.</p>
+      </div>
+    </section>
+
+    <div class="finance-grid">
+      <section class="panel">
+        <div class="panel__head"><h2>DRE gerencial do período</h2><span class="tag" data-period-label>24h</span></div>
+        <div class="panel__body">
+          <table class="table" style="min-width:0"><tbody data-dre></tbody></table>
+          <p class="hint mt-2">Indicadores gerenciais de demonstração. Não substituem escrituração fiscal nem conciliação bancária.</p>
+        </div>
+      </section>
+      <section class="panel">
+        <div class="panel__head"><h2>Mix de pagamento</h2><span class="tag">período</span></div>
+        <div class="panel__body"><div data-pay-chart style="max-width:220px;margin:0 auto"></div><div class="chart-legend mt-2" data-pay-legend></div></div>
+      </section>
+    </div>
+
+    <section class="panel mt-2">
+      <div class="panel__head"><h2>Fluxo do período</h2><span class="tag" data-flow-label>…</span></div>
+      <div class="panel__body"><div data-flow-chart></div></div>
+    </section>
+
+    <section class="ops-section">
+      <div class="ops-section__head"><div><h2>Conciliação</h2><p class="ops-note">Divergência entre pedido, pagamento e reembolso. Correção exige ação e auditoria.</p></div><span class="tag tag--mustard" data-div-count>…</span></div>
+      <div class="table-wrap"><table class="table"><thead><tr><th>Pedido</th><th>Tipo</th><th>Detalhe</th><th class="num">Diferença</th><th><span class="visually-hidden">Ação</span></th></tr></thead><tbody data-divergences></tbody></table></div>
+    </section>
+
+    <section class="ops-section">
+      <div class="ops-section__head"><div><h2>Lançamentos</h2><p class="ops-note">Pagamentos, despesas e estornos do período.</p></div><span class="tag" data-transactions-note>…</span></div>
+      <div class="table-wrap"><table class="table"><thead><tr><th>Quando</th><th>Tipo</th><th>Referência</th><th>Detalhe</th><th class="num">Valor</th><th>Status</th></tr></thead><tbody data-transactions></tbody></table></div>
+    </section>
+
+    <section class="ops-section">
+      <div class="ops-section__head"><div><h2>Despesas</h2><p class="ops-note">Lançamentos com categoria, responsável e data.</p></div><button class="btn btn--ghost btn--sm" type="button" data-add-expense>Nova despesa</button></div>
+      <div class="table-wrap"><table class="table"><thead><tr><th>Data</th><th>Categoria</th><th>Descrição</th><th>Responsável</th><th class="num">Valor</th></tr></thead><tbody data-expenses></tbody></table></div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta name="publicado-para-ver" content="04/12/2026 12:47 (Brasília), GitHub Pages, commit 33ed77c">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Custos e riscos · Dossiê Pastel do Zappa</title>
+  <meta name="description" content="Modelo de custo total, premissas, riscos, continuidade e propriedade do ecossistema Pastel do Zappa.">
+  <meta name="theme-color" content="#19130f">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/anton-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script src="assets/js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="dossier-head"><div class="container dossier-head__inner">
+    <a class="brand" href="index.html"><span class="brand__mark"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:1.25rem;height:1.25rem"><path d="M5.5 5h13L7.5 19h12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/><circle cx="19.6" cy="5.4" r="1.4" fill="currentColor"/></svg></span><span><strong>Pastel do Zappa</strong><small>dossiê do ecossistema</small></span></a>
+    <nav class="dossier-nav" data-dossier-nav aria-label="Dossiê"></nav>
+  </div></header>
+
+  <main class="container dossier" id="conteudo">
+    <aside class="rail" data-rail aria-label="Nesta página"></aside>
+    <article class="content">
+      <p class="eyebrow">Custos · riscos · propriedade</p>
+      <h1>O barato que sai caro.</h1>
+      <p class="lede">A vitrine custa zero de hospedagem porque é estática no GitHub Pages. O produto real tem custo recorrente, custo variável por pedido e custo de gente. Este documento organiza a conta sem inventar cotação.</p>
+
+      <h2 id="tco">Estrutura do custo total</h2>
+      <table>
+        <thead><tr><th>Item</th><th>Natureza</th><th>Unidade / premissa</th><th>Valor</th><th>Estado</th></tr></thead>
+        <tbody>
+          <tr><td>Hospedagem da vitrine</td><td>Recorrente</td><td>GitHub Pages, site estático</td><td>R$ 0</td><td><span class="state state--confirmed">Confirmado</span></td></tr>
+          <tr><td>Domínio próprio</td><td>Recorrente anual</td><td>1 domínio .com.br</td><td>A cotar</td><td><span class="state state--pending">Pendente</span></td></tr>
+          <tr><td>Hospedagem do produto</td><td>Recorrente</td><td>App + banco gerenciado + storage</td><td>A cotar por volume</td><td><span class="state state--pending">Pendente</span></td></tr>
+          <tr><td>Banco PostgreSQL</td><td>Recorrente</td><td>Plano gerenciado, backup incluso</td><td>A cotar</td><td><span class="state state--pending">Pendente</span></td></tr>
+          <tr><td>Pagamentos Pix/cartão</td><td>Variável</td><td>% por transação + taxa fixa</td><td>Conforme provedor</td><td><span class="state state--pending">Pendente</span></td></tr>
+          <tr><td>WhatsApp / SMS</td><td>Variável</td><td>Por conversa ou mensagem</td><td>A cotar</td><td><span class="state state--pending">Pendente</span></td></tr>
+          <tr><td>E-mail transacional</td><td>Recorrente</td><td>Por volume</td><td>A cotar</td><td><span class="state state--pending">Pendente</span></td></tr>
+          <tr><td>Monitoramento e logs</td><td>Recorrente</td><td>Plano gratuito pode bastar no piloto</td><td>A cotar</td><td><span class="state state--pending">Pendente</span></td></tr>
+          <tr><td>Impressora térmica</td><td>Eventual</td><td>Modelo a homologar</td><td>A cotar</td><td><span class="state state--pending">Pendente</span></td></tr>
+          <tr><td>Tablet / TV</td><td>Eventual</td><td>Equipamento existente ou compra</td><td>A cotar</td><td><span class="state state--pending">Pendente</span></td></tr>
+          <tr><td>Provedor fiscal</td><td>Recorrente + variável</td><td>Por documento emitido</td><td>A cotar</td><td><span class="state state--pending">Pendente</span></td></tr>
+          <tr><td>Suporte e manutenção</td><td>Recorrente</td><td>Horas/mês ou contrato</td><td>A cotar</td><td><span class="state state--pending">Pendente</span></td></tr>
+        </tbody>
+      </table>
+      <p>Nenhum valor de fornecedor nesta tabela é cotação garantida. A data da consulta, o fornecedor e a faixa de incerteza devem acompanhar cada número quando existirem.</p>
+
+      <h2 id="volume">Premissas de volume</h2>
+      <div class="stat-row">
+        <div class="stat"><strong>60</strong><span>pedidos/noite (hipótese)</span></div>
+        <div class="stat"><strong>26</strong><span>noites/mês (hipótese)</span></div>
+        <div class="stat"><strong>1.560</strong><span>pedidos/mês</span></div>
+        <div class="stat"><strong>R$ 45</strong><span>ticket médio (hipótese)</span></div>
+      </div>
+      <p>Essas premissas servem para dimensionar, não para prever. O volume real da casa precisa ser levantado. Com 1.560 pedidos/mês, qualquer taxa fixa por transação ou mensagem pesa; com 300, o custo fixo domina.</p>
+
+      <h2 id="riscos">Riscos priorizados</h2>
+      <table>
+        <thead><tr><th>Risco</th><th>Prob.</th><th>Impacto</th><th>Mitigação</th><th>Gatilho</th></tr></thead>
+        <tbody>
+          <tr><td>Cardápio real divergir do demo</td><td>Alta</td><td>Alto</td><td>Validar itens, preços e fichas antes do piloto.</td><td>Publicação do site</td></tr>
+          <tr><td>Impressora não homologada</td><td>Alta</td><td>Alto</td><td>Testar modelo real; contingência manual.</td><td>Primeira noite</td></tr>
+          <tr><td>Pagamento sem conciliação</td><td>Média</td><td>Alto</td><td>Webhook assinado, idempotência, job diário.</td><td>Primeiro Pix</td></tr>
+          <tr><td>Estoque negativo por corrida</td><td>Média</td><td>Médio</td><td>Reserva transacional e alerta.</td><td>Pico de sexta</td></tr>
+          <tr><td>Pastéis sem validação jurídica</td><td>Média</td><td>Alto</td><td>Publicar regra e limite; validar antes de promoção.</td><td>Lançamento do clube</td></tr>
+          <tr><td>Dependência de um fornecedor</td><td>Média</td><td>Médio</td><td>Exportação, contrato e plano de saída.</td><td>Renovação</td></tr>
+          <tr><td>Custo de mensagens estourar</td><td>Média</td><td>Médio</td><td>Limite de frequência e opt-in.</td><td>Campanha</td></tr>
+          <tr><td>Vazamento de dados</td><td>Baixa</td><td>Alto</td><td>Minimização, acesso, criptografia e resposta.</td><td>Incidente</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="continuidade">Continuidade</h2>
+      <table>
+        <thead><tr><th>Item</th><th>Proposta</th><th>Evidência</th></tr></thead>
+        <tbody>
+          <tr><td>RPO</td><td>15 min para pedidos; 24 h para conteúdo</td><td>Não medido; requer aprovação</td></tr>
+          <tr><td>RTO</td><td>2 h para operação mínima</td><td>Não medido; requer teste</td></tr>
+          <tr><td>Backup</td><td>Diário + incremental, criptografado</td><td>Não implementado</td></tr>
+          <tr><td>Restauração</td><td>Teste trimestral com registro</td><td>Não executado</td></tr>
+          <tr><td>Contingência</td><td>Comanda manual numerada</td><td>Procedimento proposto</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="propriedade">Propriedade e saída</h2>
+      <ul>
+        <li>Domínio, repositório, banco, contas de nuvem e chaves devem estar no CNPJ ou no titular definido, não no CPF de um fornecedor.</li>
+        <li>Código e dados precisam de exportação em formato utilizável.</li>
+        <li>Contrato deve prever reversão, prazo de migração e destruição de cópias.</li>
+        <li>Token do Studio é fine-grained, com escopo mínimo e revogação.</li>
+        <li>Backups e logs têm prazo de retenção e responsável.</li>
+      </ul>
+
+      <h2 id="decisao">O que decidir antes de contratar</h2>
+      <ol>
+        <li>Volume real de pedidos por noite e por canal.</li>
+        <li>Provedor de pagamento e custo total por transação.</li>
+        <li>Necessidade fiscal e provedor habilitado.</li>
+        <li>Equipamento existente e o que precisa ser comprado.</li>
+        <li>Quem opera, quem suporta e quem aprova reembolso.</li>
+        <li>Se o produto será assinatura, licença ou desenvolvimento próprio.</li>
+      </ol>
+
+      <div class="callout callout--warn"><strong>Não contratar antes de responder:</strong> sem volume, fiscal e equipamento, qualquer TCO é cenário. A vitrine prova o fluxo, não o custo de operar.</div>
+    </article>
+  </main>
+  <footer class="footer"><div class="container"><span>Pastel do Zappa · custos</span><span><a href="metodo.html">Próximo: método</a></span></div></footer>
+</body>
+</html>

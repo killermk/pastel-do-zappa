@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="fogo">
+<head><meta name="publicado-para-ver" content="04/12/2026 12:47 (Brasília), GitHub Pages, commit 33ed77c">
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://raw.githubusercontent.com https://api.github.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atendimento e mesas · Pastel do Zappa</title>
+  <meta name="description" content="Atendimento do Pastel do Zappa: pedido manual, mesas, status, cancelamento, pagamento e comanda.">
+  <meta name="theme-color" content="#19130f">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/anton-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/zappa.css">
+  <link rel="stylesheet" href="assets/css/ops.css">
+  <script src="assets/js/shell.js" defer></script>
+  <script src="assets/js/store.js" defer></script>
+  <script src="assets/js/ui.js" defer></script>
+  <script src="assets/js/atendimento.js" defer></script>
+  <link rel="stylesheet" href="assets/css/premium.css">
+  <script src="assets/js/motion.js" defer></script>
+</head>
+<body class="ops-body" data-chrome="ops" data-role="atendimento" data-title="Atendimento e mesas · Pastel do Zappa">
+  <div class="demo-bar-slot" aria-hidden="true"></div>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <main class="container ops" id="conteudo">
+    <header class="ops-head">
+      <div>
+        <p class="eyebrow">Operação · atendimento</p>
+        <h1>Balcão, mesa e telefone.</h1>
+        <p class="ops-head__sub">Pedido manual com origem, operador e histórico · <span class="connection" data-connection>conectado</span></p>
+      </div>
+      <div class="ops-actions">
+        <button class="btn btn--primary btn--sm" type="button" data-new-order>Novo pedido</button>
+        <a class="btn btn--ghost btn--sm" href="cozinha.html?tenant=zappa">Abrir cozinha</a>
+        <a class="btn btn--ghost btn--sm" href="entregas.html?tenant=zappa">Entregas</a>
+      </div>
+    </header>
+
+    <section class="ops-kpis ops-kpis--4" aria-label="Resumo do atendimento">
+      <div class="kpi"><span class="kpi__label">Pedidos hoje</span><span class="kpi__value" data-kpi-orders>0</span><span class="kpi__hint">site, balcão e telefone</span></div>
+      <div class="kpi"><span class="kpi__label">Em aberto</span><span class="kpi__value" data-kpi-open>0</span><span class="kpi__hint">da fila ao entregador</span></div>
+      <div class="kpi"><span class="kpi__label">A receber</span><span class="kpi__value" data-kpi-receivable>…</span><span class="kpi__hint">Pix, cartão ou dinheiro</span></div>
+      <div class="kpi kpi--accent"><span class="kpi__label">Mesas ocupadas</span><span class="kpi__value" data-kpi-tables>0</span><span class="kpi__hint">de 8 mesas</span></div>
+    </section>
+
+    <div class="ops-layout">
+      <div>
+        <div class="ops-toolbar">
+          <input class="input ops-search" type="search" placeholder="Buscar por código, nome ou telefone" data-search aria-label="Buscar pedido">
+          <div class="pill-row" role="group" aria-label="Filtro de pedidos">
+            <button class="pill is-active" type="button" data-filter="ativos">Ativos</button>
+            <button class="pill" type="button" data-filter="hoje">Hoje</button>
+            <button class="pill" type="button" data-filter="todos">Todos</button>
+          </div>
+          <span class="ops-note" data-count-label>…</span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Pedido</th><th>Cliente</th><th>Modalidade</th><th>Status</th><th>Pagamento</th><th class="num">Total</th><th class="num">Hora</th></tr></thead>
+            <tbody data-orders></tbody>
+          </table>
+        </div>
+
+        <section class="ops-section">
+          <div class="ops-section__head">
+            <div><h2>Mesas</h2><p class="ops-note">Clique numa mesa para abrir o pedido ou lançar um novo.</p></div>
+            <span class="tag tag--mustard" data-tables-note>…</span>
+          </div>
+          <div class="table-grid" data-tables></div>
+        </section>
+      </div>
+
+      <aside class="ops-side">
+        <section class="panel">
+          <div class="panel__head"><h3>Resumo do turno</h3><span class="tag">agora</span></div>
+          <div class="panel__body" data-shift></div>
+        </section>
+        <section class="panel">
+          <div class="panel__head"><h3>Ações rápidas</h3></div>
+          <div class="panel__body stack">
+            <button class="btn btn--dark btn--sm btn--block" type="button" data-new-order>Lançar pedido manual</button>
+            <a class="btn btn--ghost btn--sm btn--block" href="cozinha.html?tenant=zappa">Ver fila da cozinha</a>
+            <a class="btn btn--ghost btn--sm btn--block" href="financeiro.html?tenant=zappa">Fechar caixa e conciliar</a>
+            <a class="btn btn--ghost btn--sm btn--block" href="estoque.html?tenant=zappa">Ver estoque crítico</a>
+          </div>
+        </section>
+        <section class="panel">
+          <div class="panel__head"><h3>Regras do balcão</h3></div>
+          <div class="panel__body">
+            <p class="small">Pedido manual entra com origem <strong>balcão</strong>, operador e horário. Preço é recalculado pelo catálogo; o atendente não digita total.</p>
+            <p class="small mt-2">Cancelamento antes da produção libera estoque. Depois da produção, vira perda ou devolução com motivo.</p>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

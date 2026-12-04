@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="fogo">
+<head><meta name="publicado-para-ver" content="04/12/2026 12:47 (Brasília), GitHub Pages, commit 33ed77c">
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://raw.githubusercontent.com https://api.github.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Corrida do Zappa · jogo e recompensas</title>
+  <meta name="description" content="Corra pela feira, desvie da chapa e colete pastéis. A pontuação vira Pastel validado no sistema.">
+  <meta name="theme-color" content="#19130f">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/anton-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/zappa.css">
+  <link rel="stylesheet" href="assets/css/game.css">
+  <script src="assets/js/shell.js" defer></script>
+  <script src="assets/js/store.js" defer></script>
+  <script src="assets/js/ui.js" defer></script>
+  <script src="assets/js/corrida.js" defer></script>
+  <link rel="stylesheet" href="assets/css/premium.css">
+  <script src="assets/js/motion.js" defer></script>
+</head>
+<body class="game-page" data-chrome="sales" data-title="Corrida do Zappa · jogo e recompensas">
+  <div class="demo-bar-slot" aria-hidden="true"></div>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <main id="conteudo">
+    <section class="game-hero">
+      <div class="container">
+        <div class="game-hero__grid">
+          <div>
+            <p class="eyebrow">Clube <span data-brand-article>do</span> <span data-brand-short>Zappa</span> · jogo casual</p>
+            <h1>Corrida <span data-brand-article>do</span> <em data-brand-short>Zappa</em>.</h1>
+            <p class="lede">Sessenta segundos pela feira. Pule a panela, o cone, a poça de óleo e o gato do vizinho. Cada obstáculo tem nome, peso e consequência. Colete pastéis dourados; a pontuação vira Pastel só depois da validação do sistema.</p>
+            <div class="btn-row mt-3">
+              <button class="btn btn--primary" type="button" data-start>Começar a correr</button>
+              <a class="btn btn--ghost" href="app.html?tenant=zappa">Ver meu clube</a>
+            </div>
+            <p class="hint mt-2">Teclado: espaço ou ↑ · Celular: toque na tela ou no botão. Pause com P.</p>
+          </div>
+          <aside class="game-hero__card" aria-label="Seu progresso no jogo">
+            <p class="eyebrow">Seu placar</p>
+            <div class="game-hero__score"><div><strong data-best>0</strong><span>melhor pontuação</span></div><div style="text-align:right"><strong data-balance>0</strong><span>Pastéis</span></div></div>
+            <div class="dashed mt-2" style="padding-top:.6rem">
+              <p class="small"><span data-daily>0</span> de <span data-cap>80</span> Pastéis do jogo hoje</p>
+              <div class="progress progress--mustard mt-1"><div class="progress__bar" data-daily-bar style="width:0%"></div></div>
+              <p class="hint mt-1">Limite diário e validação de pontuação evitam farm de recompensa.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="game-wrap">
+      <div class="container">
+        <div class="game-stage" data-stage>
+          <canvas data-canvas width="960" height="420" aria-label="Jogo Corrida do Zappa. Use espaço ou toque para pular."></canvas>
+          <div class="game-hud" aria-hidden="true">
+            <div class="game-hud__group">
+              <span class="game-chip">Pontos <strong data-score>0</strong></span>
+              <span class="game-chip">Pastéis <strong data-coins>0</strong></span>
+            </div>
+            <div class="game-hud__group">
+              <span class="game-chip">Tempo <strong data-time>60</strong></span>
+              <span class="game-chip">Vidas <strong data-lives>3</strong></span>
+            </div>
+          </div>
+          <div class="game-hit" data-hit aria-live="polite"></div>
+          <div class="game-overlay" data-overlay>
+            <div class="game-overlay__box">
+              <p class="eyebrow eyebrow--light">A chapa virou pista</p>
+              <h2>Corra pela feira.</h2>
+              <p>Pule os obstáculos e colete pastéis. Cada batida tem nome e consequência. Três batidas encerram a rodada.</p>
+              <div class="game-overlay__keys"><span class="kbd">ESPAÇO</span><span class="kbd">↑</span><span class="kbd">TOQUE</span><span class="kbd">P = PAUSE</span></div>
+              <div class="game-overlay__actions"><button class="btn btn--primary" type="button" data-start>Começar</button><button class="btn btn--on-dark" type="button" data-mute>Som: ligado</button><button class="btn btn--on-dark" type="button" data-fullscreen>Tela cheia</button></div>
+            </div>
+          </div>
+          <div class="game-rotate" data-rotate aria-live="polite">
+            <div class="game-rotate__box">
+              <span class="game-rotate__icon" aria-hidden="true">↻</span>
+              <strong>Vire o celular</strong>
+              <p>O jogo é na horizontal. Gire o aparelho para liberar a pista.</p>
+            </div>
+          </div>
+          <button class="game-jump" type="button" data-jump aria-label="Pular">Pular</button>
+        </div>
+
+        <div class="game-toolbar">
+          <div class="row">
+            <button class="btn btn--ghost btn--sm" type="button" data-start>Jogar</button>
+            <button class="btn btn--ghost btn--sm" type="button" data-pause>Pausar</button>
+            <button class="btn btn--ghost btn--sm" type="button" data-mute>Som: ligado</button>
+            <button class="btn btn--ghost btn--sm" type="button" data-fullscreen>Tela cheia</button>
+          </div>
+          <div class="row">
+            <label class="switch"><input type="checkbox" data-reduced><span class="switch__track"></span> Reduzir movimento</label>
+            <span class="tag">demonstração</span>
+          </div>
+        </div>
+
+        <div class="game-obstacle-key" aria-label="Obstáculos e consequências">
+          <span><i class="ok ok--pan"></i><strong>Panela</strong> -1 vida</span>
+          <span><i class="ok ok--cone"></i><strong>Cone</strong> -1 vida</span>
+          <span><i class="ok ok--oil"></i><strong>Óleo</strong> -1 vida e freia</span>
+          <span><i class="ok ok--cat"></i><strong>Gato</strong> -1 vida</span>
+        </div>
+
+        <div class="game-grid">
+          <section class="panel">
+            <div class="panel__head"><h2>Ranking da casa</h2><span class="tag tag--mustard">top 12</span></div>
+            <div class="panel__body"><table class="leaderboard"><thead><tr><th>#</th><th>Nome</th><th>Pontos</th></tr></thead><tbody data-leaderboard></tbody></table></div>
+          </section>
+          <section class="panel">
+            <div class="panel__head"><h2>Missões do jogo</h2><span class="tag">diárias</span></div>
+            <div class="panel__body" data-game-missions></div>
+            <div class="panel__foot"><p class="hint">As missões somam recompensas ao clube. O limite diário de 80 Pastéis é aplicado antes de creditar.</p></div>
+          </section>
+        </div>
+
+        <div class="game-note">
+          <strong>Por que o resultado passa pelo sistema?</strong> A lógica do jogo roda no aparelho, mas a recompensa não. O servidor da demonstração confere duração da sessão, pontuação máxima por segundo, coerência entre distância, moedas e pontos, além do limite diário. Uma pontuação enviada por fora da sessão é recusada. Em produção, a mesma regra ficaria no backend, com assinatura de sessão e trilha de auditoria.
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

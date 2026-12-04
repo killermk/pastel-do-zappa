@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta name="publicado-para-ver" content="04/12/2026 12:47 (Brasília), GitHub Pages, commit 33ed77c">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Produto · Dossiê Pastel do Zappa</title>
+  <meta name="description" content="Tese de produto, papéis, escopo, regras da operação e canais do Pastel do Zappa.">
+  <meta name="theme-color" content="#19130f">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/anton-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script src="assets/js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="dossier-head">
+    <div class="container dossier-head__inner">
+      <a class="brand" href="index.html"><span class="brand__mark"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:1.25rem;height:1.25rem"><path d="M5.5 5h13L7.5 19h12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/><circle cx="19.6" cy="5.4" r="1.4" fill="currentColor"/></svg></span><span><strong>Pastel do Zappa</strong><small>dossiê do ecossistema</small></span></a>
+      <nav class="dossier-nav" data-dossier-nav aria-label="Dossiê"></nav>
+    </div>
+  </header>
+
+  <main class="container dossier" id="conteudo">
+    <aside class="rail" data-rail aria-label="Nesta página"></aside>
+    <article class="content">
+      <p class="eyebrow">Produto · tese e recorte</p>
+      <h1>Uma casa, um pedido, um dado.</h1>
+      <p class="lede">O produto não é um cardápio online com telas soltas. É a operação de uma pastelaria de bairro num sistema só: o cliente pede, a chapa produz, a entrega confirma, o estoque baixa, o clube credita e o caixa fecha.</p>
+
+      <h2 id="tese">A tese</h2>
+      <p>O Pastel do Zappa já tem marca, movimento e reputação. O que falta é uma camada digital que não crie trabalho paralelo. O sistema precisa aguentar a noite de sexta, o pedido do WhatsApp, o cliente que retira no balcão e o dono que quer saber a margem sem abrir cinco planilhas.</p>
+      <p>A vitrine demonstra a tese em um navegador: o mesmo pedido atravessa site, cozinha, entrega, clube e financeiro. O produto real substituirá o <code>localStorage</code> por backend, mantendo as mesmas invariantes.</p>
+
+      <h2 id="publico">Para quem</h2>
+      <table>
+        <thead><tr><th>Papel</th><th>O que precisa ver</th><th>O que não deve ver</th></tr></thead>
+        <tbody>
+          <tr><td>Cliente</td><td>Cardápio, disponibilidade, preço, prazo, seu pedido e seu saldo.</td><td>Custo, margem, outros clientes, fila interna.</td></tr>
+          <tr><td>Atendente</td><td>Pedidos, mesas, pagamento, cancelamento e comanda.</td><td>Custo, margem, dados bancários.</td></tr>
+          <tr><td>Cozinha</td><td>Fila, itens, observações, tempo, prioridade e estoque de consumo.</td><td>Endereço completo, telefone, financeiro.</td></tr>
+          <tr><td>Entregador</td><td>Pedido, endereço necessário, valor a receber e ocorrência.</td><td>Código de confirmação, histórico do cliente, caixa.</td></tr>
+          <tr><td>Gerente</td><td>Operação, cardápio, equipe, estoque e conciliação operacional.</td><td>Alteração de titularidade e chaves de integração.</td></tr>
+          <tr><td>Proprietário</td><td>Resultado, margem, despesas, aprovações e auditoria.</td><td>Senhas, tokens e dados de cartão.</td></tr>
+          <tr><td>Administrador técnico</td><td>Saúde, logs, integrações, backups e migrações.</td><td>Dados pessoais reais sem justificativa e registro.</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="escopo">Escopo do piloto</h2>
+      <div class="card-grid">
+        <div class="card"><h3>Dentro</h3><p>Cardápio e disponibilidade; carrinho e checkout; entrega, retirada e mesa; Pix e pagamento na entrega; fila da cozinha; confirmação de entrega; estoque por ficha técnica; clube e Pastéis; financeiro gerencial; console e auditoria.</p></div>
+        <div class="card"><h3>Fora do piloto</h3><p>Aplicativos nativos; integração automática com marketplaces; fiscal sem validação; roteirização com GPS; impressão sem equipamento homologado; IA que altere preço ou recompensa; compra de Pastéis com dinheiro.</p></div>
+      </div>
+
+      <h2 id="operacao">Regras reais que ainda faltam</h2>
+      <table>
+        <thead><tr><th>Regra</th><th>O que a fonte pública diz</th><th>Estado</th><th>Impacto</th></tr></thead>
+        <tbody>
+          <tr><td>Horário</td><td>Quarta a segunda, 17h-23h30; terça fechada.</td><td><span class="state state--confirmed">Confirmado</span></td><td>Define abertura, cutoff e campanha.</td></tr>
+          <tr><td>Endereço</td><td>R. Guaranís, 471 · Pedregulho · Guaratinguetá/SP.</td><td><span class="state state--confirmed">Confirmado</span></td><td>Mapa, retirada e entrega.</td></tr>
+          <tr><td>Telefone e Instagram</td><td>+55 12 99708-2581 · @pasteldozappa.</td><td><span class="state state--confirmed">Confirmado</span></td><td>Contato e suporte.</td></tr>
+          <tr><td>Cardápio e preços</td><td>Não publicados de forma estruturada nas fontes consultadas.</td><td><span class="state state--pending">Pendente</span></td><td>Bloqueia CMV, combo e margem.</td></tr>
+          <tr><td>Bairros e taxas</td><td>Não informados publicamente.</td><td><span class="state state--pending">Pendente</span></td><td>Bloqueia checkout de entrega.</td></tr>
+          <tr><td>Capacidade da chapa</td><td>Não informada.</td><td><span class="state state--pending">Pendente</span></td><td>Define ETA e pausa de pedidos.</td></tr>
+          <tr><td>Impressora</td><td>Modelo não confirmado.</td><td><span class="state state--pending">Pendente</span></td><td>Comanda e contingência.</td></tr>
+          <tr><td>Pagamento</td><td>Meios não confirmados.</td><td><span class="state state--pending">Pendente</span></td><td>Provider, taxa e conciliação.</td></tr>
+          <tr><td>Cancelamento e reembolso</td><td>Política não publicada.</td><td><span class="state state--pending">Pendente</span></td><td>Fluxo de exceção e financeiro.</td></tr>
+        </tbody>
+      </table>
+      <p>A vitrine usa uma proposta provisória: entrega em cinco bairros, taxa de R$ 5 a R$ 10, mínimo de R$ 25 a R$ 40, frete grátis acima de R$ 90, Pix/cartão/dinheiro. Tudo isso é <span class="state state--proposal">Proposta</span> e precisa de confirmação.</p>
+
+      <h2 id="canais">Canais e origem</h2>
+      <table>
+        <thead><tr><th>Canal</th><th>Como entra hoje</th><th>Como entra no piloto</th><th>Conciliação</th></tr></thead>
+        <tbody>
+          <tr><td>Site / PWA</td><td>Não existe</td><td>Pedido nativo, pagamento e acompanhamento</td><td>Automática pelo pedido</td></tr>
+          <tr><td>Balcão</td><td>Anotação e caixa</td><td>Pedido manual com operador e origem</td><td>Pedido marca origem balcão</td></tr>
+          <tr><td>Telefone</td><td>Ligação</td><td>Pedido manual com telefone e operador</td><td>Origem telefone</td></tr>
+          <tr><td>WhatsApp</td><td>Mensagem</td><td>Lançamento manual; integração futura</td><td>Risco de duplicidade; conferência diária</td></tr>
+          <tr><td>Marketplace</td><td>Não confirmado</td><td>Fora do piloto</td><td>Sem API, sem promessa</td></tr>
+        </tbody>
+      </table>
+      <p>Cada pedido manual tem origem, operador, horário e histórico. A vitrine mostra isso no atendimento; o produto real precisa impedir duplicidade entre canais com chave de idempotência e conciliação.</p>
+
+      <h2 id="nao-fazer">O que o produto não deve fazer</h2>
+      <ul>
+        <li>Aceitar preço, desconto ou total calculado pelo navegador.</li>
+        <li>Tratar Pix pendente como pedido pago.</li>
+        <li>Conceder Pastéis por pontuação não validada.</li>
+        <li>Alterar saldo ou status sem trilha de auditoria.</li>
+        <li>Prometer entrega em prazo que a cozinha não comporta.</li>
+        <li>Publicar promoção sem consentimento e sem regra de frequência.</li>
+      </ul>
+
+      <div class="callout callout--warn"><strong>Decisão pendente:</strong> o nome “Pastel do Zappa” e os dados públicos são reais; cardápio, preços, equipe, avaliações e receitas são demonstrativos. A vitrine não deve ser apresentada como operação real da casa sem validação do proprietário.</div>
+    </article>
+  </main>
+
+  <footer class="footer"><div class="container"><span>Pastel do Zappa · produto</span><span><a href="operacao.html">Próximo: operação</a></span></div></footer>
+</body>
+</html>

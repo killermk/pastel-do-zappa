@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta name="publicado-para-ver" content="04/12/2026 12:47 (Brasília), GitHub Pages, commit 33ed77c">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arquitetura · Dossiê Pastel do Zappa</title>
+  <meta name="description" content="Arquitetura do ecossistema Pastel do Zappa: módulos, dados, estados, multi-tenant, pagamento, concorrência e falhas.">
+  <meta name="theme-color" content="#19130f">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/anton-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script src="assets/js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="dossier-head"><div class="container dossier-head__inner">
+    <a class="brand" href="index.html"><span class="brand__mark"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:1.25rem;height:1.25rem"><path d="M5.5 5h13L7.5 19h12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/><circle cx="19.6" cy="5.4" r="1.4" fill="currentColor"/></svg></span><span><strong>Pastel do Zappa</strong><small>dossiê do ecossistema</small></span></a>
+    <nav class="dossier-nav" data-dossier-nav aria-label="Dossiê"></nav>
+  </div></header>
+
+  <main class="container dossier" id="conteudo">
+    <aside class="rail" data-rail aria-label="Nesta página"></aside>
+    <article class="content">
+      <p class="eyebrow">Arquitetura · decisões e limites</p>
+      <h1>O dado tem um dono.</h1>
+      <p class="lede">A vitrine é estática por escolha: prova o fluxo sem fingir backend. O produto real mantém as mesmas regras de negócio no servidor e troca o estado do navegador por banco, fila e integrações verificáveis.</p>
+
+      <h2 id="stack">Stack proposta</h2>
+      <table>
+        <thead><tr><th>Camada</th><th>Proposta</th><th>Por quê</th><th>Estado</th></tr></thead>
+        <tbody>
+          <tr><td>Frontend</td><td>Next.js + React + TypeScript + Tailwind</td><td>PWA, rotas, acessibilidade e tipagem compartilhada.</td><td><span class="state state--proposal">Proposta</span></td></tr>
+          <tr><td>Backend</td><td>Next.js server actions/rotas ou serviço Node separado</td><td>Regra de negócio no servidor, um deploy só no início.</td><td><span class="state state--proposal">Proposta</span></td></tr>
+          <tr><td>Banco</td><td>PostgreSQL gerenciado</td><td>Transações, unicidade, relatórios e retenção.</td><td><span class="state state--proposal">Proposta</span></td></tr>
+          <tr><td>Auth</td><td>Biblioteca consolidada (ex.: Auth.js/Clerk)</td><td>Não criar criptografia própria; MFA para privilegiados.</td><td><span class="state state--proposal">Proposta</span></td></tr>
+          <tr><td>Pagamento</td><td>Provedor brasileiro com Pix e cartão</td><td>Webhook assinado, idempotência e conciliação.</td><td><span class="state state--pending">A cotar</span></td></tr>
+          <tr><td>Arquivos</td><td>Storage compatível com S3</td><td>Fotos de produto, backups e exportações.</td><td><span class="state state--proposal">Proposta</span></td></tr>
+          <tr><td>Observabilidade</td><td>Logs estruturados, métricas, alertas e tracing</td><td>Incidente sem dado é adivinhação.</td><td><span class="state state--proposal">Proposta</span></td></tr>
+        </tbody>
+      </table>
+      <p>A vitrine atual usa HTML/CSS/JS estático, sem build, com <code>localStorage</code> por cliente. Isso é deliberado: o link público funciona sem servidor e o custo de hospedagem é zero. Não é a arquitetura de produção.</p>
+
+      <h2 id="modulos">Módulos e fronteiras</h2>
+      <table>
+        <thead><tr><th>Domínio</th><th>Responsabilidade</th><th>Depende de</th></tr></thead>
+        <tbody>
+          <tr><td>Identidade e acesso</td><td>Usuário, papel, sessão, MFA e revogação.</td><td>Nenhum.</td></tr>
+          <tr><td>Catálogo</td><td>Categoria, produto, variação, adicional, preço e disponibilidade.</td><td>Identidade, tenant.</td></tr>
+          <tr><td>Carrinho</td><td>Linhas, modalidade, cupom e endereço.</td><td>Catálogo, operação.</td></tr>
+          <tr><td>Pedidos</td><td>Máquina de estados, histórico, cancelamento.</td><td>Catálogo, cliente, pagamento.</td></tr>
+          <tr><td>Pagamentos</td><td>Intenção, transação, webhook, estorno e conciliação.</td><td>Pedidos, provedor.</td></tr>
+          <tr><td>Produção</td><td>Fila, tempos, prioridade, impressão e capacidade.</td><td>Pedidos, estoque.</td></tr>
+          <tr><td>Entregas</td><td>Zona, entregador, rota, código e ocorrência.</td><td>Pedidos, identidade.</td></tr>
+          <tr><td>Estoque</td><td>Insumo, ficha, reserva, consumo, perda e compra.</td><td>Catálogo, pedidos.</td></tr>
+          <tr><td>Financeiro</td><td>Venda, recebido, taxa, CMV, despesa, estorno e DRE.</td><td>Pedidos, pagamentos, estoque.</td></tr>
+          <tr><td>Clientes</td><td>Perfil, endereço, consentimento e histórico.</td><td>Identidade.</td></tr>
+          <tr><td>Fidelidade</td><td>Pontos, Pastéis, cupom, missão e resgate.</td><td>Pedidos, clientes.</td></tr>
+          <tr><td>Jogos</td><td>Sessão, pontuação, ranking e recompensa.</td><td>Fidelidade, clientes.</td></tr>
+          <tr><td>Marketing</td><td>Campanha, segmento, carrinho, mensagem e frequência.</td><td>Clientes, pedidos.</td></tr>
+          <tr><td>Relatórios</td><td>Indicadores, funil, exportação e qualidade do dado.</td><td>Todos os anteriores.</td></tr>
+          <tr><td>Auditoria</td><td>Trilha de ações sensíveis e consulta.</td><td>Identidade.</td></tr>
+          <tr><td>Administração</td><td>Tenant, tema, configuração e publicação.</td><td>Identidade.</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="dados">Modelo de dados</h2>
+      <p>As entidades mínimas da vitrine estão em <code>showcase/assets/data/tenants/zappa.json</code>. O produto real normaliza em tabelas com chaves estrangeiras, restrições e índices:</p>
+      <table>
+        <thead><tr><th>Entidade</th><th>Campos críticos</th><th>Restrição</th></tr></thead>
+        <tbody>
+          <tr><td>tenant</td><td>slug, marca, tema, operação, status</td><td>slug único; configuração versionada</td></tr>
+          <tr><td>produto</td><td>tenant_id, nome, categoria, preço, disponível</td><td>preço ≥ 0; histórico de preço</td></tr>
+          <tr><td>ficha_técnica</td><td>produto_id, insumo_id, quantidade, rendimento</td><td>soma por produto; unidade consistente</td></tr>
+          <tr><td>insumo</td><td>saldo, reservado, mínimo, custo médio</td><td>saldo ≥ 0; movimentação transacional</td></tr>
+          <tr><td>pedido</td><td>código, cliente, modalidade, status, total</td><td>código único; total recalculado</td></tr>
+          <tr><td>item_pedido</td><td>produto, quantidade, preço unitário, opções</td><td>snapshot do preço no momento</td></tr>
+          <tr><td>pagamento</td><td>pedido_id, método, valor, status, txid</td><td>txid único; idempotência</td></tr>
+          <tr><td>entrega</td><td>pedido_id, entregador, código_hash, tentativas</td><td>código com hash; limite de tentativas</td></tr>
+          <tr><td>livro_razão</td><td>cliente, moeda, valor, origem, referência</td><td>saldo derivado; sem edição destrutiva</td></tr>
+          <tr><td>cupom</td><td>código, tipo, valor, mínimo, limite, validade</td><td>código único; uso ≤ limite</td></tr>
+          <tr><td>auditoria</td><td>ator, ação, referência, antes/depois</td><td>append-only; retenção definida</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="multi-tenant">Multi-tenant sem fork</h2>
+      <p>Cada cliente é um registro com <code>slug</code>, tema, marca, operação, cardápio, equipe e dados. O layout é fixo; o conteúdo é configuração. A vitrine prova isso com quatro clientes na mesma base.</p>
+      <ul>
+        <li>Leitura pública só do tenant publicado e do conteúdo permitido.</li>
+        <li>Escrita exige autenticação e papel; o slug nunca é a autorização.</li>
+        <li>Consultas sempre filtram por <code>tenant_id</code>; índices compostos.</li>
+        <li>Publicação versiona o JSON e mantém rascunho separado.</li>
+        <li>Nova vertical (empanada, açaí, pizzaria) entra por tema + schema de campos, sem fork.</li>
+      </ul>
+
+      <h2 id="preco">Preço, desconto e idempotência</h2>
+      <p>O navegador envia itens e opções, nunca o total. O servidor recalcula preço, adicionais, cupom, frete, mínimo e total; grava o snapshot; e só então cria o pedido. A chave de idempotência impede duplicidade por duplo clique ou reconexão.</p>
+      <div class="flow"><span>carrinho</span><b>→</b><span>revalidar catálogo</span><b>→</b><span>recalcular total</span><b>→</b><span>reservar estoque</span><b>→</b><span>criar pedido</span><b>→</b><span>cobrar</span></div>
+
+      <h2 id="falhas">Falhas entre módulos</h2>
+      <table>
+        <thead><tr><th>Cenário</th><th>Fonte de verdade</th><th>Tratamento</th></tr></thead>
+        <tbody>
+          <tr><td>Pago, mas pedido não atualizado</td><td>Transação do provedor</td><td>Webhook idempotente + job de reconciliação; pedido criado ou alerta.</td></tr>
+          <tr><td>Pedido criado, confirmação atrasada</td><td>Pedido + transação</td><td>Estado pendente visível; não produzir antes da confirmação aplicável.</td></tr>
+          <tr><td>Cancelado após reserva</td><td>Pedido</td><td>Liberar reserva; se consumido, estorno ou perda com motivo.</td></tr>
+          <tr><td>Reembolso aprovado fora</td><td>Provedor</td><td>Conciliar e refletir; nunca editar saldo silenciosamente.</td></tr>
+          <tr><td>Impressão falha após confirmação</td><td>Pedido</td><td>Status não muda; contingência manual e reimpressão marcada.</td></tr>
+          <tr><td>Evento duplicado/fora de ordem</td><td>Idempotency key + versão</td><td>Ignorar duplicado; ordenar por versão; registrar.</td></tr>
+          <tr><td>Queda de conexão na operação</td><td>Estado local + fila</td><td>Seguir com comanda manual; reconciliar ao voltar; informar desatualização.</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="demonstracao">O que a vitrine implementa de verdade</h2>
+      <ul>
+        <li>Estado por tenant no <code>localStorage</code>, com eventos e sincronização entre abas.</li>
+        <li>Recálculo de carrinho, cupom, frete e mínimo no núcleo compartilhado.</li>
+        <li>Máquina de estados com pré-condições, reserva/consumo de estoque e auditoria.</li>
+        <li>Livro-razão de pontos e Pastéis, com resgate e limites.</li>
+        <li>Sessão de jogo com token, validação de pontuação e limite diário.</li>
+        <li>Conciliação que encontra divergência e exige ação registrada.</li>
+      </ul>
+      <div class="callout callout--warn"><strong>Limite:</strong> a validação roda no navegador. Em produção, qualquer validação client-side é conveniência; a decisão de preço, saldo, estoque e recompensa pertence ao servidor.</div>
+    </article>
+  </main>
+  <footer class="footer"><div class="container"><span>Pastel do Zappa · arquitetura</span><span><a href="seguranca.html">Próximo: segurança</a></span></div></footer>
+</body>
+</html>

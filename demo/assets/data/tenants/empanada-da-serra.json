@@ -1,0 +1,1033 @@
+{
+  "slug": "empanada-da-serra",
+  "status": "published",
+  "vertical": "pastelaria",
+  "theme": "serra",
+  "dataVersion": 1,
+  "brand": {
+    "name": "Empanada da Serra",
+    "short": "Serra",
+    "descriptor": "Empanadas assadas",
+    "tagline": "Forno a lenha, recheio de casa",
+    "subtagline": "Empanadas assadas no forno a lenha, com recheio de cozinha de verdade.",
+    "phone": "+55 12 99999-0202",
+    "whatsapp": "5512999990202",
+    "instagram": "@empanadadaserra.demo",
+    "address": "R. das Hortênsias, 214",
+    "district": "Capivari",
+    "city": "Campos do Jordão",
+    "state": "SP",
+    "zip": "12460-000",
+    "coords": [
+      -22.7392,
+      -45.591
+    ],
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Campos+do+Jordao+SP",
+    "accent": "#4f6b3a",
+    "accent2": "#b9894f",
+    "mark": "E",
+    "rating": 4.7,
+    "reviews": 96,
+    "publicNote": "Nova vertical white-label: a mesma base atende empanadas assadas, sem fork de código. Marca e dados fictícios.",
+    "orderPrefix": "ES",
+    "article": "da"
+  },
+  "seo": {
+    "title": "Empanada da Serra · Empanadas assadas em Campos do Jordão",
+    "description": "Empanadas assadas no forno a lenha, com recheio de cozinha de verdade."
+  },
+  "operation": {
+    "timezone": "America/Sao_Paulo",
+    "hours": [
+      {
+        "day": 0,
+        "label": "Domingo",
+        "open": "12:00",
+        "close": "22:00"
+      },
+      {
+        "day": 1,
+        "label": "Segunda",
+        "open": null,
+        "close": null
+      },
+      {
+        "day": 2,
+        "label": "Terça",
+        "open": null,
+        "close": null
+      },
+      {
+        "day": 3,
+        "label": "Quarta",
+        "open": "12:00",
+        "close": "22:00"
+      },
+      {
+        "day": 4,
+        "label": "Quinta",
+        "open": "12:00",
+        "close": "22:00"
+      },
+      {
+        "day": 5,
+        "label": "Sexta",
+        "open": "12:00",
+        "close": "22:00"
+      },
+      {
+        "day": 6,
+        "label": "Sábado",
+        "open": "12:00",
+        "close": "22:00"
+      }
+    ],
+    "acceptUntil": "23:00",
+    "prepBaseMin": 18,
+    "deliveryBaseMin": 42,
+    "capacity": 10,
+    "maxItemsPerSlot": 24,
+    "minOrder": 25,
+    "freeDeliveryAbove": 90,
+    "demoOpen": true,
+    "pause": {
+      "active": false,
+      "reason": ""
+    },
+    "modes": [
+      {
+        "id": "retirada",
+        "label": "Retirada",
+        "hint": "No balcão"
+      },
+      {
+        "id": "mesa",
+        "label": "Na mesa",
+        "hint": "Salão com lareira"
+      },
+      {
+        "id": "entrega",
+        "label": "Entrega",
+        "hint": "Capivari e região"
+      }
+    ],
+    "payments": [
+      {
+        "id": "pix",
+        "label": "Pix",
+        "hint": "Confirmação na hora"
+      },
+      {
+        "id": "cartao",
+        "label": "Cartão na entrega",
+        "hint": "Crédito ou débito"
+      },
+      {
+        "id": "dinheiro",
+        "label": "Dinheiro",
+        "hint": "Informe o troco"
+      }
+    ],
+    "zones": [
+      {
+        "id": "capivari",
+        "name": "Capivari",
+        "fee": 0,
+        "eta": 25,
+        "min": 30,
+        "coords": [
+          -22.7392,
+          -45.591
+        ],
+        "radius": 280
+      },
+      {
+        "id": "centro",
+        "name": "Centro",
+        "fee": 8,
+        "eta": 38,
+        "min": 35,
+        "coords": [
+          -22.7354,
+          -45.5922
+        ],
+        "radius": 320
+      },
+      {
+        "id": "alto",
+        "name": "Alto da Boa Vista",
+        "fee": 12,
+        "eta": 45,
+        "min": 40,
+        "coords": [
+          -22.7424,
+          -45.5858
+        ],
+        "radius": 360
+      }
+    ],
+    "tables": [
+      {
+        "number": 1,
+        "seats": 2,
+        "area": "calçada"
+      },
+      {
+        "number": 2,
+        "seats": 2,
+        "area": "calçada"
+      },
+      {
+        "number": 3,
+        "seats": 4,
+        "area": "salão"
+      },
+      {
+        "number": 4,
+        "seats": 4,
+        "area": "salão"
+      },
+      {
+        "number": 5,
+        "seats": 4,
+        "area": "salão"
+      },
+      {
+        "number": 6,
+        "seats": 6,
+        "area": "salão"
+      },
+      {
+        "number": 7,
+        "seats": 2,
+        "area": "balcão"
+      },
+      {
+        "number": 8,
+        "seats": 2,
+        "area": "balcão"
+      }
+    ]
+  },
+  "menu": {
+    "categories": [
+      {
+        "id": "classicos",
+        "name": "Clássicos da casa",
+        "desc": "O pastel de feira que fez o nome."
+      },
+      {
+        "id": "especiais",
+        "name": "Especiais",
+        "desc": "Recheios maiores, mesmo capricho."
+      },
+      {
+        "id": "doces",
+        "name": "Doces",
+        "desc": "Para fechar a noite."
+      },
+      {
+        "id": "combos",
+        "name": "Combos",
+        "desc": "Pastel, caldo e companhia."
+      },
+      {
+        "id": "porcoes",
+        "name": "Porções",
+        "desc": "Para dividir na mesa."
+      },
+      {
+        "id": "bebidas",
+        "name": "Bebidas",
+        "desc": "Geladas, como deve ser."
+      }
+    ],
+    "items": [
+      {
+        "id": "zappa-carne",
+        "name": "Empanada de Carne",
+        "category": "classicos",
+        "desc": "Carne desfiada, azeitona e ovo, assada no forno a lenha.",
+        "price": 19,
+        "compareAt": 21,
+        "badge": "mais pedido",
+        "tags": [
+          "carne",
+          "ovo"
+        ],
+        "available": true,
+        "featured": true,
+        "prepMin": 8,
+        "allergens": [
+          "glúten",
+          "ovo",
+          "leite"
+        ],
+        "image": "assets/img/produto-carne.webp",
+        "sizes": [
+          {
+            "id": "inteiro",
+            "name": "Inteiro",
+            "delta": 0
+          },
+          {
+            "id": "mini",
+            "name": "Mini",
+            "delta": -4
+          }
+        ],
+        "extras": [
+          {
+            "id": "queijo",
+            "name": "Queijo extra",
+            "price": 3
+          },
+          {
+            "id": "catupiry",
+            "name": "Catupiry",
+            "price": 3
+          },
+          {
+            "id": "ovo",
+            "name": "Ovo extra",
+            "price": 2
+          }
+        ],
+        "removable": [
+          "Azeitona",
+          "Cebola",
+          "Ovo"
+        ]
+      },
+      {
+        "id": "queijo",
+        "name": "Empanada de Queijo",
+        "category": "classicos",
+        "desc": "Queijo da serra derretido, orégano e massa dourada.",
+        "price": 17,
+        "badge": "vegetariano",
+        "tags": [
+          "queijo",
+          "vegetariano"
+        ],
+        "available": true,
+        "featured": true,
+        "prepMin": 7,
+        "allergens": [
+          "glúten",
+          "leite"
+        ],
+        "image": "assets/img/produto-queijo.webp",
+        "sizes": [
+          {
+            "id": "inteiro",
+            "name": "Inteiro",
+            "delta": 0
+          },
+          {
+            "id": "mini",
+            "name": "Mini",
+            "delta": -4
+          }
+        ],
+        "extras": [
+          {
+            "id": "catupiry",
+            "name": "Catupiry",
+            "price": 3
+          },
+          {
+            "id": "goiabada",
+            "name": "Goiabada",
+            "price": 2
+          }
+        ],
+        "removable": [
+          "Orégano"
+        ]
+      },
+      {
+        "id": "frango-catupiry",
+        "name": "Frango da Serra",
+        "category": "classicos",
+        "desc": "Frango desfiado, catupiry e cheiro verde.",
+        "price": 20,
+        "badge": "da casa",
+        "tags": [
+          "frango",
+          "catupiry"
+        ],
+        "available": true,
+        "featured": false,
+        "prepMin": 8,
+        "allergens": [
+          "glúten",
+          "leite"
+        ],
+        "image": "assets/img/produto-cesta.webp",
+        "sizes": [
+          {
+            "id": "inteiro",
+            "name": "Inteiro",
+            "delta": 0
+          },
+          {
+            "id": "mini",
+            "name": "Mini",
+            "delta": -4
+          }
+        ],
+        "extras": [
+          {
+            "id": "queijo",
+            "name": "Queijo extra",
+            "price": 3
+          },
+          {
+            "id": "milho",
+            "name": "Milho",
+            "price": 2
+          }
+        ],
+        "removable": [
+          "Cheiro verde"
+        ]
+      },
+      {
+        "id": "palmito",
+        "name": "Palmito da Casa",
+        "category": "especiais",
+        "desc": "Palmito em rodelas, queijo e um toque de limão. Feito na hora, sem pressa.",
+        "price": 21,
+        "tags": [
+          "palmito",
+          "vegetariano"
+        ],
+        "available": true,
+        "featured": false,
+        "prepMin": 9,
+        "allergens": [
+          "glúten",
+          "leite"
+        ],
+        "image": "assets/img/produto-cesta.webp",
+        "sizes": [
+          {
+            "id": "inteiro",
+            "name": "Inteiro",
+            "delta": 0
+          }
+        ],
+        "extras": [
+          {
+            "id": "catupiry",
+            "name": "Catupiry",
+            "price": 3
+          },
+          {
+            "id": "queijo",
+            "name": "Queijo extra",
+            "price": 3
+          }
+        ],
+        "removable": [
+          "Limão"
+        ]
+      },
+      {
+        "id": "calabresa",
+        "name": "Calabresa Acebolada",
+        "category": "especiais",
+        "desc": "Calabresa fatiada, cebola na chapa e queijo. Para quem gosta de barulho na mordida.",
+        "price": 19,
+        "tags": [
+          "calabresa"
+        ],
+        "available": true,
+        "featured": false,
+        "prepMin": 8,
+        "allergens": [
+          "glúten",
+          "leite"
+        ],
+        "image": "assets/img/produto-cesta.webp",
+        "sizes": [
+          {
+            "id": "inteiro",
+            "name": "Inteiro",
+            "delta": 0
+          },
+          {
+            "id": "mini",
+            "name": "Mini",
+            "delta": -4
+          }
+        ],
+        "extras": [
+          {
+            "id": "queijo",
+            "name": "Queijo extra",
+            "price": 3
+          }
+        ],
+        "removable": [
+          "Cebola"
+        ]
+      },
+      {
+        "id": "camarao",
+        "name": "Empanada de Truta",
+        "category": "especiais",
+        "desc": "Truta defumada, queijo e alho-poró. Sabor da serra.",
+        "price": 27,
+        "badge": "limitado",
+        "tags": [
+          "camarão",
+          "frutos do mar"
+        ],
+        "available": true,
+        "featured": true,
+        "prepMin": 11,
+        "allergens": [
+          "glúten",
+          "leite",
+          "frutos do mar"
+        ],
+        "image": "assets/img/produto-camarao.webp",
+        "sizes": [
+          {
+            "id": "inteiro",
+            "name": "Inteiro",
+            "delta": 0
+          }
+        ],
+        "extras": [
+          {
+            "id": "catupiry",
+            "name": "Catupiry",
+            "price": 3
+          }
+        ],
+        "removable": [
+          "Cheiro verde"
+        ]
+      },
+      {
+        "id": "pizza",
+        "name": "Pizza de Feira",
+        "category": "especiais",
+        "desc": "Mussarela, presunto, tomate e orégano. O pastel que virou pizza sem perder a massa.",
+        "price": 19,
+        "tags": [
+          "presunto",
+          "queijo"
+        ],
+        "available": true,
+        "featured": false,
+        "prepMin": 8,
+        "allergens": [
+          "glúten",
+          "leite"
+        ],
+        "image": "assets/img/produto-cesta.webp",
+        "sizes": [
+          {
+            "id": "inteiro",
+            "name": "Inteiro",
+            "delta": 0
+          },
+          {
+            "id": "mini",
+            "name": "Mini",
+            "delta": -4
+          }
+        ],
+        "extras": [
+          {
+            "id": "catupiry",
+            "name": "Catupiry",
+            "price": 3
+          }
+        ],
+        "removable": [
+          "Tomate",
+          "Orégano"
+        ]
+      },
+      {
+        "id": "romeu-julieta",
+        "name": "Romeu e Julieta",
+        "category": "doces",
+        "desc": "Queijo fresco com goiabada derretida. Salgado e doce na mesma mordida.",
+        "price": 18,
+        "tags": [
+          "doce",
+          "vegetariano"
+        ],
+        "available": true,
+        "featured": false,
+        "prepMin": 7,
+        "allergens": [
+          "glúten",
+          "leite"
+        ],
+        "image": "assets/img/produto-doce.webp",
+        "sizes": [
+          {
+            "id": "inteiro",
+            "name": "Inteiro",
+            "delta": 0
+          }
+        ],
+        "extras": [],
+        "removable": []
+      },
+      {
+        "id": "banana-doce-leite",
+        "name": "Banana com Doce de Leite",
+        "category": "doces",
+        "desc": "Banana, canela e doce de leite. Uma sobremesa dentro da massa.",
+        "price": 18,
+        "tags": [
+          "doce",
+          "vegetariano"
+        ],
+        "available": true,
+        "featured": false,
+        "prepMin": 7,
+        "allergens": [
+          "glúten",
+          "leite"
+        ],
+        "image": "assets/img/produto-doce.webp",
+        "sizes": [
+          {
+            "id": "inteiro",
+            "name": "Inteiro",
+            "delta": 0
+          }
+        ],
+        "extras": [],
+        "removable": [
+          "Canela"
+        ]
+      },
+      {
+        "id": "combo-garagem",
+        "name": "Combo Lareira",
+        "category": "combos",
+        "desc": "Empanada de Carne + Empanada de Queijo + chá de ervas.",
+        "price": 42,
+        "compareAt": 47,
+        "badge": "economize R$ 5",
+        "tags": [
+          "combo"
+        ],
+        "available": true,
+        "featured": true,
+        "prepMin": 14,
+        "allergens": [
+          "glúten",
+          "leite",
+          "ovo"
+        ],
+        "image": "assets/img/galeria-2.webp",
+        "sizes": [],
+        "extras": [],
+        "removable": [],
+        "components": [
+          {
+            "itemId": "zappa-carne",
+            "qty": 1
+          },
+          {
+            "itemId": "queijo",
+            "qty": 1
+          },
+          {
+            "itemId": "caldo-cana",
+            "qty": 1
+          }
+        ]
+      },
+      {
+        "id": "combo-familia",
+        "name": "Combo Família",
+        "category": "combos",
+        "desc": "Três Empanadas de Carne + três Queijo & Orégano + quatro caldos de cana 300 ml.",
+        "price": 112,
+        "compareAt": 131,
+        "badge": "mesa cheia",
+        "tags": [
+          "combo",
+          "família"
+        ],
+        "available": true,
+        "featured": false,
+        "prepMin": 22,
+        "allergens": [
+          "glúten",
+          "leite",
+          "ovo"
+        ],
+        "image": "assets/img/galeria-1.webp",
+        "sizes": [],
+        "extras": [],
+        "removable": [],
+        "components": [
+          {
+            "itemId": "zappa-carne",
+            "qty": 3
+          },
+          {
+            "itemId": "queijo",
+            "qty": 3
+          },
+          {
+            "itemId": "caldo-cana",
+            "qty": 4
+          }
+        ]
+      },
+      {
+        "id": "batata-rustica",
+        "name": "Batata Rústica",
+        "category": "porcoes",
+        "desc": "500 g, casca crocante, alecrim e sal grosso.",
+        "price": 27,
+        "tags": [
+          "porção",
+          "vegetariano"
+        ],
+        "available": true,
+        "featured": false,
+        "prepMin": 12,
+        "allergens": [],
+        "image": "assets/img/produto-prato.webp",
+        "sizes": [],
+        "extras": [],
+        "removable": [
+          "Alecrim"
+        ]
+      },
+      {
+        "id": "mandioca",
+        "name": "Mandioca na Chapa",
+        "category": "porcoes",
+        "desc": "500 g de mandioca cozida e dourada na chapa, com alho e sal.",
+        "price": 25,
+        "tags": [
+          "porção",
+          "vegetariano"
+        ],
+        "available": true,
+        "featured": false,
+        "prepMin": 12,
+        "allergens": [],
+        "image": "assets/img/produto-prato.webp",
+        "sizes": [],
+        "extras": [],
+        "removable": []
+      },
+      {
+        "id": "caldo-cana",
+        "name": "Caldo de Cana",
+        "category": "bebidas",
+        "desc": "300 ml, moído na hora, com gelo. O par natural do pastel.",
+        "price": 11,
+        "tags": [
+          "bebida"
+        ],
+        "available": true,
+        "featured": false,
+        "prepMin": 2,
+        "allergens": [],
+        "image": "assets/img/produto-caldo.webp",
+        "sizes": [
+          {
+            "id": "300",
+            "name": "300 ml",
+            "delta": 0
+          },
+          {
+            "id": "500",
+            "name": "500 ml",
+            "delta": 3
+          }
+        ],
+        "extras": [],
+        "removable": [
+          "Gelo"
+        ]
+      },
+      {
+        "id": "laranjada",
+        "name": "Laranjada",
+        "category": "bebidas",
+        "desc": "400 ml de laranja espremida na hora, sem açúcar.",
+        "price": 13,
+        "tags": [
+          "bebida"
+        ],
+        "available": true,
+        "featured": false,
+        "prepMin": 3,
+        "allergens": [],
+        "image": "assets/img/produto-caldo.webp",
+        "sizes": [],
+        "extras": [],
+        "removable": []
+      },
+      {
+        "id": "refrigerante",
+        "name": "Refrigerante lata",
+        "category": "bebidas",
+        "desc": "350 ml. Cola, guaraná ou laranja.",
+        "price": 10,
+        "tags": [
+          "bebida"
+        ],
+        "available": true,
+        "featured": false,
+        "prepMin": 1,
+        "allergens": [],
+        "image": "assets/img/produto-caldo.webp",
+        "sizes": [],
+        "extras": [],
+        "removable": []
+      },
+      {
+        "id": "agua",
+        "name": "Água mineral",
+        "category": "bebidas",
+        "desc": "500 ml, sem gás.",
+        "price": 7,
+        "tags": [
+          "bebida"
+        ],
+        "available": true,
+        "featured": false,
+        "prepMin": 1,
+        "allergens": [],
+        "image": "assets/img/produto-caldo.webp",
+        "sizes": [],
+        "extras": [],
+        "removable": []
+      }
+    ]
+  },
+  "coupons": [
+    {
+      "code": "SERRA10",
+      "type": "percent",
+      "value": 10,
+      "min": 40,
+      "maxUses": 100,
+      "used": 34,
+      "active": true,
+      "expiresAt": "2027-12-31",
+      "label": "10% no pedido",
+      "rule": "Válido em pedidos acima de R$ 40. Não cumulativo."
+    },
+    {
+      "code": "FRETEZERO",
+      "type": "free_delivery",
+      "value": 0,
+      "min": 50,
+      "maxUses": 200,
+      "used": 18,
+      "active": true,
+      "expiresAt": "2027-06-30",
+      "label": "Frete grátis",
+      "rule": "Entrega em Guaratinguetá, pedido mínimo R$ 50."
+    },
+    {
+      "code": "PASTEL5",
+      "type": "fixed",
+      "value": 5,
+      "min": 35,
+      "maxUses": 50,
+      "used": 12,
+      "active": true,
+      "expiresAt": "2027-03-31",
+      "label": "R$ 5 de desconto",
+      "rule": "Um uso por cliente."
+    }
+  ],
+  "missions": [
+    {
+      "id": "m-first",
+      "title": "Primeira mordida",
+      "desc": "Faça seu primeiro pedido no site.",
+      "metric": "orders",
+      "goal": 1,
+      "rewardPasteis": 30,
+      "rewardPoints": 50,
+      "progress": 1,
+      "status": "concluida"
+    },
+    {
+      "id": "m-night",
+      "title": "Madrugada da Serra",
+      "desc": "Peça depois das 22h em qualquer dia aberto.",
+      "metric": "night",
+      "goal": 1,
+      "rewardPasteis": 50,
+      "rewardPoints": 80,
+      "progress": 0,
+      "status": "ativa"
+    },
+    {
+      "id": "m-game",
+      "title": "Corrida da Serra",
+      "desc": "Jogue uma rodada e marque pelo menos 300 pontos.",
+      "metric": "game",
+      "goal": 1,
+      "rewardPasteis": 20,
+      "rewardPoints": 30,
+      "progress": 0,
+      "status": "ativa"
+    },
+    {
+      "id": "m-share",
+      "title": "Traga um amigo",
+      "desc": "Compartilhe seu cupom e ganhe quando o amigo pedir.",
+      "metric": "share",
+      "goal": 1,
+      "rewardPasteis": 100,
+      "rewardPoints": 150,
+      "progress": 0,
+      "status": "ativa"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "rw-10",
+      "title": "R$ 10 de desconto",
+      "desc": "Cupom para usar no próximo pedido.",
+      "cost": 100,
+      "currency": "pasteis",
+      "type": "coupon",
+      "value": 10,
+      "min": 30,
+      "active": true
+    },
+    {
+      "id": "rw-pastel",
+      "title": "Pastel clássico grátis",
+      "desc": "Uma Empanada de Carne ou Queijo & Orégano.",
+      "cost": 250,
+      "currency": "pasteis",
+      "type": "product",
+      "value": 16,
+      "min": 0,
+      "active": true
+    },
+    {
+      "id": "rw-combo",
+      "title": "Combo Garagem",
+      "desc": "Dois pastéis e um caldo de cana.",
+      "cost": 400,
+      "currency": "pasteis",
+      "type": "product",
+      "value": 39,
+      "min": 0,
+      "active": true
+    },
+    {
+      "id": "rw-points-pastel",
+      "title": "Pastel com 300 pontos",
+      "desc": "Troque pontos do clube por um pastel clássico.",
+      "cost": 300,
+      "currency": "points",
+      "type": "product",
+      "value": 16,
+      "min": 0,
+      "active": true
+    },
+    {
+      "id": "rw-points-combo",
+      "title": "Combo com 800 pontos",
+      "desc": "Combo Garagem para duas pessoas.",
+      "cost": 800,
+      "currency": "points",
+      "type": "product",
+      "value": 39,
+      "min": 0,
+      "active": true
+    }
+  ],
+  "game": {
+    "duration": 60,
+    "maxScorePerSecond": 45,
+    "dailyRewardCap": 80,
+    "attemptsPerDay": 10,
+    "missions": [
+      {
+        "id": "g-300",
+        "title": "Chegue aos 300",
+        "desc": "Marque 300 pontos em uma rodada.",
+        "goal": 300,
+        "rewardPasteis": 20
+      },
+      {
+        "id": "g-coins",
+        "title": "Colete 25 pastéis",
+        "desc": "Pegue 25 pastéis dourados na mesma rodada.",
+        "goal": 25,
+        "rewardPasteis": 15
+      },
+      {
+        "id": "g-run",
+        "title": "Uma rodada por dia",
+        "desc": "Jogue pelo menos uma vez hoje.",
+        "goal": 1,
+        "rewardPasteis": 10
+      }
+    ],
+    "leaderboard": [
+      {
+        "name": "Cliente 1",
+        "score": 702,
+        "at": "2026-11-30T21:00:00-03:00"
+      },
+      {
+        "name": "Cliente 2",
+        "score": 548,
+        "at": "2026-11-29T20:30:00-03:00"
+      },
+      {
+        "name": "Cliente 3",
+        "score": 411,
+        "at": "2026-11-28T19:40:00-03:00"
+      }
+    ]
+  },
+  "reviews": [
+    {
+      "id": "rv-1",
+      "name": "Cliente local",
+      "rating": 5,
+      "text": "Atendimento rápido e porção generosa. Pedi pelo site e acompanhei tudo.",
+      "at": "2026-11-20",
+      "source": "avaliação sintética"
+    },
+    {
+      "id": "rv-2",
+      "name": "Cliente de passagem",
+      "rating": 5,
+      "text": "Paramos na volta da serra e valeu cada minuto. Massa leve e recheio caprichado.",
+      "at": "2026-11-12",
+      "source": "avaliação sintética"
+    }
+  ],
+  "demo": {
+    "note": "Demonstração white-label com dados sintéticos. Não representa a operação real deste cliente.",
+    "menuDisclaimer": "Cardápio demonstrativo criado para mostrar a mesma base em outra marca.",
+    "highlights": [
+      "Pedido do site cai na cozinha em tempo real neste navegador.",
+      "Estoque, pontos, Pastéis e financeiro saem do mesmo pedido.",
+      "O jogo concede recompensa validada, não um saldo enviado pelo cliente."
+    ]
+  }
+}

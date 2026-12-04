@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta name="publicado-para-ver" content="04/12/2026 12:47 (Brasília), GitHub Pages, commit 33ed77c">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Segurança e LGPD · Dossiê Pastel do Zappa</title>
+  <meta name="description" content="Modelo de ameaças, controles, LGPD, fiscal e limites regulatórios do ecossistema Pastel do Zappa.">
+  <meta name="theme-color" content="#19130f">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/anton-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script src="assets/js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="dossier-head"><div class="container dossier-head__inner">
+    <a class="brand" href="index.html"><span class="brand__mark"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:1.25rem;height:1.25rem"><path d="M5.5 5h13L7.5 19h12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/><circle cx="19.6" cy="5.4" r="1.4" fill="currentColor"/></svg></span><span><strong>Pastel do Zappa</strong><small>dossiê do ecossistema</small></span></a>
+    <nav class="dossier-nav" data-dossier-nav aria-label="Dossiê"></nav>
+  </div></header>
+
+  <main class="container dossier" id="conteudo">
+    <aside class="rail" data-rail aria-label="Nesta página"></aside>
+    <article class="content">
+      <p class="eyebrow">Segurança · privacidade · regulação</p>
+      <h1>Confiança não se declara.</h1>
+      <p class="lede">A vitrine demonstra controles, mas não prova conformidade. Segurança de produção exige backend, testes, monitoramento, resposta a incidente e validação jurídica. Este documento separa o que foi desenhado do que foi comprovado.</p>
+
+      <h2 id="ameacas">Modelo de ameaças</h2>
+      <table>
+        <thead><tr><th>Ameaça</th><th>Impacto</th><th>Controle proposto</th><th>Estado na vitrine</th></tr></thead>
+        <tbody>
+          <tr><td>Cliente adultera preço ou total</td><td>Cobrança errada, prejuízo</td><td>Servidor recalcula catálogo, cupom e frete.</td><td><span class="state state--valid">Simulado no núcleo</span></td></tr>
+          <tr><td>Conta de funcionário comprometida</td><td>Acesso indevido, fraude</td><td>MFA, sessão curta, privilégio mínimo, revogação.</td><td><span class="state state--proposal">Proposta</span></td></tr>
+          <tr><td>Funcionário abusa de permissão</td><td>Desconto, estorno, dado</td><td>Separação de funções, aprovação, auditoria.</td><td><span class="state state--proposal">Proposta</span></td></tr>
+          <tr><td>Pontuação de jogo forjada</td><td>Pastéis indevidos</td><td>Sessão assinada, limites, coerência e teto diário.</td><td><span class="state state--valid">Simulado no navegador</span></td></tr>
+          <tr><td>Webhook falso de pagamento</td><td>Pedido liberado sem pagar</td><td>Assinatura, idempotência, consulta ao provedor.</td><td><span class="state state--pending">Não implementado</span></td></tr>
+          <tr><td>Vazamento de dados de cliente</td><td>Dano, LGPD</td><td>Minimização, criptografia, retenção, acesso por papel.</td><td><span class="state state--proposal">Proposta</span></td></tr>
+          <tr><td>Indisponibilidade na noite</td><td>Perda de venda</td><td>Contingência manual, monitoramento, backup, RTO.</td><td><span class="state state--pending">Não testado</span></td></tr>
+          <tr><td>Dependência vulnerável</td><td>Execução, vazamento</td><td>SCA, lockfile, atualização e revisão.</td><td><span class="state state--pending">Sem backend</span></td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="controles">Controles mínimos</h2>
+      <div class="card-grid">
+        <div class="card"><h3>Aplicação</h3><p>TLS, cabeçalhos de segurança, CSP, proteção XSS/CSRF/injeção, validação no servidor, rate limiting, sessão segura e segredo fora do código.</p></div>
+        <div class="card"><h3>Acesso</h3><p>Privilégio mínimo, MFA para gestão e técnica, revogação rápida, registro de login e de ação sensível.</p></div>
+        <div class="card"><h3>Pagamento</h3><p>Não armazenar cartão; tokenização no provedor; webhook assinado; idempotência; conciliação; logs sem PAN.</p></div>
+        <div class="card"><h3>Operação</h3><p>Backup criptografado, restauração testada, monitoramento, alerta, runbook e resposta a incidente.</p></div>
+      </div>
+      <p>A vitrine usa CSP restritiva, scripts locais e nenhum dado de cartão. Em runtime, depende de tiles do OpenStreetMap, de rotas do OSRM e, como fallback, do JSON no GitHub. O service worker mantém a demonstração offline quando o cache já existe.</p>
+      <p>A vitrine publica uma projeção pública do cliente, com marca, cardápio, operação e conteúdo. As telas de operação geram dados sintéticos no navegador; não há arquivo operacional publicado. Em produção, essas seções exigem autenticação e backend; um arquivo estático não é fronteira de segurança.</p>
+
+      <h2 id="lgpd">Mapa de dados pessoais</h2>
+      <table>
+        <thead><tr><th>Dado</th><th>Finalidade</th><th>Base legal proposta</th><th>Retenção proposta</th></tr></thead>
+        <tbody>
+          <tr><td>Nome e telefone</td><td>Pedido, entrega e suporte</td><td>Execução de contrato</td><td>Enquanto ativo + prazo fiscal/defesa</td></tr>
+          <tr><td>Endereço</td><td>Entrega e cobrança</td><td>Execução de contrato</td><td>Idem</td></tr>
+          <tr><td>Histórico de pedidos</td><td>Atendimento, financeiro e fraude</td><td>Contrato + legítimo interesse</td><td>Definir com contador e jurídico</td></tr>
+          <tr><td>Consentimento de marketing</td><td>Promoção</td><td>Consentimento</td><td>Até revogação + registro</td></tr>
+          <tr><td>Localização do entregador</td><td>Rota</td><td>Consentimento/legítimo interesse</td><td>Mínima, durante a rota</td></tr>
+          <tr><td>Dados de jogo</td><td>Ranking e recompensa</td><td>Contrato/consentimento</td><td>Definir; evitar excesso</td></tr>
+        </tbody>
+      </table>
+      <p>Direitos dos titulares: confirmação, acesso, correção, anonimização, bloqueio, eliminação, portabilidade, informação sobre compartilhamento e revogação. A vitrine oferece exportação e recomeço local, que apaga estado, pedidos, snapshots, backups locais e rascunhos deste navegador; o produto real precisa de fluxo autenticado, prazo e registro.</p>
+
+      <h2 id="fiscal">Fiscal, contábil e regulatório</h2>
+      <div class="callout callout--warn"><strong>Não presumido.</strong> A obrigatoriedade de NFC-e, NF-e ou outro documento depende do regime tributário, do município, do estado e do modelo de operação. Nada disso foi validado por contador nesta fase.</div>
+      <ul>
+        <li>Emitir, cancelar, contingência, armazenar e credenciar exigem decisão profissional.</li>
+        <li>O registro gerencial de vendas não é escrituração fiscal.</li>
+        <li>Marketplace pode ter regra própria de documento e repasse.</li>
+        <li>Certificado digital, provedor fiscal e integração precisam de teste real.</li>
+      </ul>
+
+      <h2 id="pasteis">Pastéis e promoções</h2>
+      <p>Pastéis são modelados como crédito promocional, sem valor monetário, não transferível, não comprável e não sacável. A mecânica ainda depende de validação jurídica e tributária. Não há promessa de que a moeda possa ser comercializada, vendida ou convertida em dinheiro.</p>
+      <ul>
+        <li>Cada concessão e débito gera lançamento no extrato; o saldo do cliente é atualizado na mesma operação.</li>
+        <li>Concessão e débito têm origem, referência, motivo e auditoria.</li>
+        <li>Expiração e cancelamento precisam de regra publicada antes do lançamento.</li>
+        <li>Limite diário do jogo e teto de resgate reduzem abuso, mas não substituem antifraude de produção.</li>
+      </ul>
+
+      <h2 id="incidente">Incidente e continuidade</h2>
+      <table>
+        <thead><tr><th>Item</th><th>Proposta para aprovação</th></tr></thead>
+        <tbody>
+          <tr><td>RPO</td><td>15 minutos para pedidos e pagamentos; 24 horas para conteúdo.</td></tr>
+          <tr><td>RTO</td><td>2 horas para operação mínima; 8 horas para relatórios.</td></tr>
+          <tr><td>Backup</td><td>Diário completo + incremental; criptografado; retenção a definir.</td></tr>
+          <tr><td>Restauração</td><td>Teste trimestral documentado, com duração e integridade.</td></tr>
+          <tr><td>Contingência</td><td>Comanda manual numerada; caixa paralelo controlado; reconciliação no retorno.</td></tr>
+          <tr><td>Comunicação</td><td>Responsável, canal, prazo e texto aprovado antes do incidente.</td></tr>
+        </tbody>
+      </table>
+      <p>Nenhum backup foi testado porque não há backend nesta fase. A existência de cópia não comprova restauração.</p>
+
+      <h2 id="limites">Limites desta análise</h2>
+      <ul>
+        <li>Não é auditoria de segurança, pen test ou parecer jurídico.</li>
+        <li>Não há declaração de conformidade LGPD, PCI ou fiscal.</li>
+        <li>O navegador é confiável apenas para a demonstração; em produção, nunca.</li>
+        <li>O token do Studio fica em sessionStorage enquanto a aba estiver aberta; ao fechar a aba ou usar “Recomeçar”, ele é descartado. O token nunca vai para o repositório.</li>
+      </ul>
+    </article>
+  </main>
+  <footer class="footer"><div class="container"><span>Pastel do Zappa · segurança</span><span><a href="custos.html">Próximo: custos</a></span></div></footer>
+</body>
+</html>

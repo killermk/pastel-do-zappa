@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta name="publicado-para-ver" content="04/12/2026 12:47 (Brasília), GitHub Pages, commit 33ed77c">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Operação · Dossiê Pastel do Zappa</title>
+  <meta name="description" content="Abertura, fila, cozinha, entregas, impressão, contingência e fechamento do Pastel do Zappa.">
+  <meta name="theme-color" content="#19130f">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/anton-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script src="assets/js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="dossier-head"><div class="container dossier-head__inner">
+    <a class="brand" href="index.html"><span class="brand__mark"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:1.25rem;height:1.25rem"><path d="M5.5 5h13L7.5 19h12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/><circle cx="19.6" cy="5.4" r="1.4" fill="currentColor"/></svg></span><span><strong>Pastel do Zappa</strong><small>dossiê do ecossistema</small></span></a>
+    <nav class="dossier-nav" data-dossier-nav aria-label="Dossiê"></nav>
+  </div></header>
+
+  <main class="container dossier" id="conteudo">
+    <aside class="rail" data-rail aria-label="Nesta página"></aside>
+    <article class="content">
+      <p class="eyebrow">Operação · a noite como ela é</p>
+      <h1>A chapa manda no relógio.</h1>
+      <p class="lede">A operação não começa no checkout. Começa quando a casa abre, o estoque está conferido e a fila pode ser prometida. Termina quando o caixa fecha e o que sobrou foi contabilizado.</p>
+
+      <h2 id="abertura">Abertura</h2>
+      <ol>
+        <li>Conferir insumos críticos e fichas do dia; registrar perda se houver.</li>
+        <li>Ligar chapa, conferir gás, óleo, impressora e conexão do KDS.</li>
+        <li>Abrir a loja no painel; confirmar horário, capacidade e bairros atendidos.</li>
+        <li>Testar uma comanda e o som do KDS.</li>
+        <li>Confirmar entregadores online e zonas de entrega.</li>
+      </ol>
+
+      <h2 id="horario">Horário e exceções</h2>
+      <table>
+        <thead><tr><th>Dia</th><th>Horário público</th><th>Proposta operacional</th></tr></thead>
+        <tbody>
+          <tr><td>Domingo</td><td>17:00-23:30</td><td>Último pedido 23:00; fechamento 23:30.</td></tr>
+          <tr><td>Segunda</td><td>17:00-23:30</td><td>Último pedido 23:00.</td></tr>
+          <tr><td>Terça</td><td>Fechado</td><td>Sem pedidos; campanha de terça pausada.</td></tr>
+          <tr><td>Quarta a sábado</td><td>17:00-23:30</td><td>Sexta e sábado com reforço de chapa e entrega.</td></tr>
+        </tbody>
+      </table>
+      <p><span class="state state--confirmed">Confirmado</span> o horário público. <span class="state state--pending">Pendente</span> feriados, vésperas, eventos da cidade e política de pedido agendado.</p>
+
+      <h2 id="estados">Estados do pedido</h2>
+      <div class="flow"><span>recebido</span><b>→</b><span>confirmado</span><b>→</b><span>na chapa</span><b>→</b><span>pronto</span><b>→</b><span>saiu</span><b>→</b><span>entregue</span></div>
+      <p>Retirada termina em <strong>retirado</strong>; mesa termina em <strong>servido</strong>; qualquer estado não final pode ir para <strong>cancelado</strong> com motivo. Pagamento é um estado separado: pendente, pago, a receber, reembolso pendente, reembolsado.</p>
+      <table>
+        <thead><tr><th>Transição</th><th>Quem pode</th><th>Pré-condição</th><th>Efeito</th></tr></thead>
+        <tbody>
+          <tr><td>recebido → confirmado</td><td>Atendimento/cozinha</td><td>Pix pago ou pagamento na entrega autorizado</td><td>Reserva estoque; entra na fila</td></tr>
+          <tr><td>confirmado → na chapa</td><td>Cozinha</td><td>Pedido na fila</td><td>Inicia relógio de preparo</td></tr>
+          <tr><td>na chapa → pronto</td><td>Cozinha</td><td>Itens produzidos</td><td>Consome estoque; libera embalagem</td></tr>
+          <tr><td>pronto → saiu</td><td>Cozinha/atendimento</td><td>Entregador atribuído</td><td>Inicia ETA de entrega</td></tr>
+          <tr><td>saiu → entregue</td><td>Entregador</td><td>Código do cliente válido</td><td>Credita pontos e Pastéis</td></tr>
+          <tr><td>qualquer → cancelado</td><td>Gestão</td><td>Motivo informado</td><td>Libera/estorna estoque; abre reembolso se pago</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="cozinha">Cozinha e capacidade</h2>
+      <p>A capacidade é uma decisão da casa, não um número inventado pelo software. A proposta da vitrine é 10 pedidos simultâneos, com aviso em 60% e alerta em 85%. O sistema deve alongar a estimativa ou pausar antes de prometer um prazo impossível.</p>
+      <ul>
+        <li>Fila visível com tempo decorrido, prioridade e observação.</li>
+        <li>Comanda com número, itens, adicionais, remoção e modalidade.</li>
+        <li>Reimpressão marcada como reimpressão, com registro.</li>
+        <li>Falha de impressão não muda o status do pedido; contingência manual numerada.</li>
+        <li>Tela de cozinha sem controles que não serão usados; toque acidental evitado.</li>
+      </ul>
+
+      <h2 id="impressao">Impressão e dispositivos</h2>
+      <table>
+        <thead><tr><th>Item</th><th>Estado</th><th>Observação</th></tr></thead>
+        <tbody>
+          <tr><td>Impressora térmica 80 mm</td><td><span class="state state--pending">Pendente</span></td><td>Modelo, conexão, driver e sistema operacional não confirmados.</td></tr>
+          <tr><td>Teste de impressão</td><td><span class="state state--valid">Validado só em interface</span></td><td>A vitrine abre a comanda na janela do navegador; não há hardware.</td></tr>
+          <tr><td>Tablet de atendimento</td><td><span class="state state--pending">Pendente</span></td><td>Modelo, navegador e método de entrada.</td></tr>
+          <tr><td>TV / monitor de cozinha</td><td><span class="state state--pending">Pendente</span></td><td>Visualização sem toque; validar distância e contraste.</td></tr>
+          <tr><td>Leitor de código de barras</td><td><span class="state state--pending">Pendente</span></td><td>Fora do escopo até existir necessidade confirmada.</td></tr>
+        </tbody>
+      </table>
+      <p>Nenhum modelo é declarado homologado nesta fase. “Compatível” só depois de teste com o equipamento real, o navegador, a conexão e o fluxo completo.</p>
+
+      <h2 id="entrega">Entrega</h2>
+      <ul>
+        <li>Zona define taxa, pedido mínimo e ETA proposto.</li>
+        <li>Entregador vê apenas o necessário: pedido, endereço, valor e ocorrência.</li>
+        <li>Cliente recebe código de quatro dígitos; entregador não vê o código.</li>
+        <li>Cinco tentativas erradas bloqueiam o código; contingência registrada.</li>
+        <li>Cliente ausente, endereço errado e recusa geram ocorrência, não exclusão.</li>
+        <li>Reatribuição mantém histórico; cancelamento com pagamento abre reembolso.</li>
+      </ul>
+
+      <h2 id="fechamento">Fechamento e contingência</h2>
+      <table>
+        <thead><tr><th>Cenário</th><th>Procedimento</th></tr></thead>
+        <tbody>
+          <tr><td>Internet cai</td><td>KDS e atendimento seguem com estado local; comandas manuais numeradas; reconciliar ao voltar.</td></tr>
+          <tr><td>Impressora falha</td><td>Comanda manual; status não muda; reimprimir depois com marcação.</td></tr>
+          <tr><td>Pagamento aprovado sem pedido na cozinha</td><td>Consultar transação, criar pedido com origem conciliação e auditar.</td></tr>
+          <tr><td>Pedido duplicado</td><td>Cancelar um, registrar motivo, estornar se pago e conferir estoque.</td></tr>
+          <tr><td>Estoque insuficiente</td><td>Pausar item, avisar cliente, substituir apenas com autorização.</td></tr>
+          <tr><td>Funcionário desligado</td><td>Revogar sessão e acesso; registrar; trocar chaves se necessário.</td></tr>
+        </tbody>
+      </table>
+
+      <div class="callout callout--warn"><strong>Pendência que trava o piloto:</strong> sem impressora homologada e sem política de cancelamento/reembolso, a operação real não pode começar. A vitrine cobre a interface e a regra, não a homologação.</div>
+    </article>
+  </main>
+  <footer class="footer"><div class="container"><span>Pastel do Zappa · operação</span><span><a href="arquitetura.html">Próximo: arquitetura</a></span></div></footer>
+</body>
+</html>

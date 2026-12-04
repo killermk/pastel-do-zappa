@@ -1,0 +1,50 @@
+[
+  {
+    "slug": "zappa",
+    "name": "Pastel do Zappa",
+    "city": "Guaratinguetá",
+    "state": "SP",
+    "theme": "fogo",
+    "accent": "#d63b26",
+    "status": "published",
+    "role": "Demonstração completa",
+    "tagline": "A melhor de Guaratinguetá",
+    "descriptor": "Pastelaria de feira"
+  },
+  {
+    "slug": "pastel-do-porto",
+    "name": "Pastel do Porto",
+    "city": "Ubatuba",
+    "state": "SP",
+    "theme": "mare",
+    "accent": "#176b7a",
+    "status": "published",
+    "role": "Segundo cliente",
+    "tagline": "Do mar para a chapa",
+    "descriptor": "Pastelaria de praia"
+  },
+  {
+    "slug": "empanada-da-serra",
+    "name": "Empanada da Serra",
+    "city": "Campos do Jordão",
+    "state": "SP",
+    "theme": "serra",
+    "accent": "#4f6b3a",
+    "status": "published",
+    "role": "Nova vertical",
+    "tagline": "Forno a lenha, recheio de casa",
+    "descriptor": "Empanadas assadas"
+  },
+  {
+    "slug": "pastel-express",
+    "name": "Pastel Express",
+    "city": "São José dos Campos",
+    "state": "SP",
+    "theme": "urbano",
+    "accent": "#c2410c",
+    "status": "draft",
+    "role": "Rascunho no Studio",
+    "tagline": "Da chapa para a sua porta",
+    "descriptor": "Delivery de pastel"
+  }
+]

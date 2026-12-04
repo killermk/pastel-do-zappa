@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="fogo">
+<head><meta name="publicado-para-ver" content="04/12/2026 12:47 (Brasília), GitHub Pages, commit 33ed77c">
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://raw.githubusercontent.com https://api.github.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Studio white-label · Pastel do Zappa</title>
+  <meta name="description" content="Studio white-label: crie, duplique, edite, pré-visualize, exporte e publique clientes sem fork do código.">
+  <meta name="theme-color" content="#19130f">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/anton-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/zappa.css">
+  <link rel="stylesheet" href="assets/css/ops.css">
+  <script src="assets/js/shell.js" defer></script>
+  <script src="assets/js/store.js" defer></script>
+  <script src="assets/js/ui.js" defer></script>
+  <script src="assets/js/studio.js" defer></script>
+  <link rel="stylesheet" href="assets/css/premium.css">
+  <script src="assets/js/motion.js" defer></script>
+</head>
+<body class="ops-body" data-chrome="ops" data-role="diretoria" data-title="Studio white-label · Pastel do Zappa">
+  <div class="demo-bar-slot" aria-hidden="true"></div>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <main class="container ops" id="conteudo">
+    <header class="ops-head">
+      <div>
+        <p class="eyebrow">White-label · Studio</p>
+        <h1>Um cliente novo. Sem fork.</h1>
+        <p class="ops-head__sub">Marca, tema, operação, cardápio, prévia, exportação e publicação</p>
+      </div>
+      <div class="ops-actions">
+        <button class="btn btn--ghost btn--sm" type="button" data-new>Novo cliente</button>
+        <button class="btn btn--ghost btn--sm" type="button" data-duplicate>Duplicar atual</button>
+        <a class="btn btn--ghost btn--sm" href="index.html?tenant=zappa">Ver apresentação</a>
+      </div>
+    </header>
+
+    <div class="studio-grid">
+      <aside>
+        <div class="panel">
+          <div class="panel__head"><h2>Clientes</h2><span class="tag" data-count>…</span></div>
+          <div class="panel__body">
+            <div class="client-list" data-clients></div>
+            <p class="hint mt-2">Publicados vêm do índice. Rascunhos ficam neste navegador até publicar.</p>
+          </div>
+        </div>
+        <div class="panel mt-2">
+          <div class="panel__head"><h2>Estado</h2><span class="tag" data-status-tag>rascunho</span></div>
+          <div class="panel__body" data-status-body></div>
+        </div>
+      </aside>
+
+      <div>
+        <div class="panel">
+          <div class="panel__head"><h2 data-editor-title>Editar cliente</h2><span class="tag" data-editor-slug>…</span></div>
+          <div class="panel__body">
+            <div class="grid-2">
+              <div>
+                <span class="field__label">Identidade</span>
+                <div class="field-row mt-1">
+                  <div class="field"><label for="f-name">Nome</label><input class="input" id="f-name"></div>
+                  <div class="field"><label for="f-slug">Slug</label><input class="input" id="f-slug" readonly></div>
+                </div>
+                <div class="field-row mt-2">
+                  <div class="field"><label for="f-descriptor">Descritor</label><input class="input" id="f-descriptor" placeholder="Pastelaria de feira"></div>
+                  <div class="field"><label for="f-tagline">Tagline</label><input class="input" id="f-tagline"></div>
+                </div>
+                <div class="field-row mt-2">
+                  <div class="field"><label for="f-phone">Telefone</label><input class="input" id="f-phone"></div>
+                  <div class="field"><label for="f-district">Bairro</label><input class="input" id="f-district"></div>
+                </div>
+                <div class="field mt-2"><label for="f-address">Endereço</label><input class="input" id="f-address"></div>
+                <div class="field-row mt-2">
+                  <div class="field"><label for="f-city">Cidade</label><input class="input" id="f-city"></div>
+                  <div class="field"><label for="f-state">UF</label><input class="input" id="f-state" maxlength="2"></div>
+                </div>
+              </div>
+              <div>
+                <span class="field__label">Tema</span>
+                <div class="field-row mt-1">
+                  <div class="field"><label for="f-theme">Tema base</label><select class="select" id="f-theme"><option value="fogo">Fogo Alto</option><option value="mare">Maré</option><option value="serra">Serra</option><option value="urbano">Urbano</option></select></div>
+                  <div class="field"><label for="f-accent">Cor de destaque</label><input class="input" id="f-accent" type="color" value="#d63b26"></div>
+                </div>
+                <div class="theme-swatches mt-2" data-swatches></div>
+                <span class="field__label mt-3" style="display:block">Operação</span>
+                <div class="field-row mt-1">
+                  <div class="field"><label for="f-min">Pedido mínimo</label><input class="input" id="f-min" type="number" min="0" step="1"></div>
+                  <div class="field"><label for="f-free">Frete grátis acima de</label><input class="input" id="f-free" type="number" min="0" step="1"></div>
+                </div>
+                <div class="field-row mt-2">
+                  <div class="field"><label for="f-prep">Preparo base (min)</label><input class="input" id="f-prep" type="number" min="5" step="1"></div>
+                  <div class="field"><label for="f-eta">Entrega base (min)</label><input class="input" id="f-eta" type="number" min="10" step="1"></div>
+                </div>
+                <label class="switch mt-3"><input type="checkbox" id="f-open"><span class="switch__track"></span> Abrir para pedidos na demonstração</label>
+              </div>
+            </div>
+
+            <div class="dashed mt-3" style="padding-top:1rem">
+              <div class="ops-section__head"><span class="field__label">Cardápio · primeiros itens</span><span class="hint">item · preço · disponível · custo</span></div>
+              <div class="item-editor item-editor--head" aria-hidden="true"><span></span><span>Item</span><span>Preço (R$)</span><span>Disponível</span><span>Custo</span></div>
+              <div data-menu-editor></div>
+            </div>
+
+            <div class="dashed mt-3" style="padding-top:1rem">
+              <div class="ops-section__head"><span class="field__label">Publicação</span><span class="tag tag--mustard">GitHub API</span></div>
+              <div class="field-row">
+                <div class="field" style="grid-column:span 2"><label for="f-token">Token fine-grained · Contents: Read and write</label><input class="input" id="f-token" type="password" autocomplete="off" placeholder="github_pat_…"></div>
+              </div>
+              <label class="check mt-1"><input type="checkbox" id="f-remember"> Manter o token nesta aba (nunca no repositório)</label>
+              <p class="hint mt-1">Repositório de dados: <code>killermk/pastel-do-zappa-demos</code>. Sem token, salve o rascunho e exporte o JSON.</p>
+              <div class="btn-row mt-2">
+                <button class="btn btn--primary btn--sm" type="button" data-save>Salvar rascunho</button>
+                <button class="btn btn--ghost btn--sm" type="button" data-preview-open>Abrir prévia</button>
+                <button class="btn btn--ghost btn--sm" type="button" data-export>Exportar JSON</button>
+                <button class="btn btn--dark btn--sm" type="button" data-publish>Publicar no repositório</button>
+                <button class="btn btn--ghost btn--sm" type="button" data-unpublish>Despublicar</button>
+              </div>
+              <p class="mono small mt-2" data-publish-status></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel mt-2">
+          <div class="panel__head"><h2>Prévia</h2><div class="row"><button class="pill is-active" type="button" data-device="desktop">Desktop</button><button class="pill" type="button" data-device="mobile">Celular</button></div></div>
+          <div class="panel__body studio-preview"><iframe title="Prévia do cliente" data-preview loading="lazy"></iframe></div>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

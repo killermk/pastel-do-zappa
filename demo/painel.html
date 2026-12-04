@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="fogo">
+<head><meta name="publicado-para-ver" content="04/12/2026 12:47 (Brasília), GitHub Pages, commit 33ed77c">
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://raw.githubusercontent.com https://api.github.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel da operação · Pastel do Zappa</title>
+  <meta name="description" content="Painel do Pastel do Zappa: abrir, pausar, horários, cardápio, preços, bairros, equipe e alertas.">
+  <meta name="theme-color" content="#19130f">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/anton-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/zappa.css">
+  <link rel="stylesheet" href="assets/css/ops.css">
+  <script src="assets/js/shell.js" defer></script>
+  <script src="assets/js/store.js" defer></script>
+  <script src="assets/js/ui.js" defer></script>
+  <script src="assets/js/painel.js" defer></script>
+  <link rel="stylesheet" href="assets/css/premium.css">
+  <script src="assets/js/motion.js" defer></script>
+</head>
+<body class="ops-body" data-chrome="ops" data-role="gestao" data-title="Painel da operação · Pastel do Zappa">
+  <div class="demo-bar-slot" aria-hidden="true"></div>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <main class="container ops" id="conteudo">
+    <header class="ops-head">
+      <div>
+        <p class="eyebrow">Gestão · operação</p>
+        <h1>A casa no controle.</h1>
+        <p class="ops-head__sub">Abrir, pausar, horário, cardápio, preço, bairro e acesso · <span data-brand-name>Pastel do Zappa</span></p>
+      </div>
+      <div class="ops-actions">
+        <a class="btn btn--ghost btn--sm" href="site.html?tenant=zappa">Ver site</a>
+        <a class="btn btn--ghost btn--sm" href="cozinha.html?tenant=zappa">Cozinha</a>
+        <a class="btn btn--ghost btn--sm" href="console.html?tenant=zappa">Console</a>
+      </div>
+    </header>
+
+    <div class="ops-callout ops-callout--ok" data-status-banner style="margin-bottom:1rem">
+      <strong data-status-title>Operação aberta.</strong> <span data-status-text>Pedidos liberados no site e no atendimento.</span>
+    </div>
+
+    <section class="ops-briefing" data-briefing aria-label="O que precisa de decisão agora"></section>
+
+    <section class="ops-kpis ops-kpis--4">
+      <div class="kpi"><span class="kpi__label">Pedidos hoje</span><span class="kpi__value" data-kpi-orders>0</span><span class="kpi__hint">todas as origens</span></div>
+      <div class="kpi"><span class="kpi__label">Na cozinha</span><span class="kpi__value" data-kpi-kitchen>0</span><span class="kpi__hint">fila + produção</span></div>
+      <div class="kpi"><span class="kpi__label">Estoque crítico</span><span class="kpi__value" data-kpi-low>0</span><span class="kpi__hint">insumos no mínimo</span></div>
+      <div class="kpi kpi--accent"><span class="kpi__label">Capacidade</span><span class="kpi__value" data-kpi-capacity>0%</span><span class="kpi__hint">da chapa em uso</span></div>
+    </section>
+
+    <div class="ops-layout">
+      <div>
+        <section class="panel">
+          <div class="panel__head"><h2>Operação</h2><span class="tag" data-open-tag>aberta</span></div>
+          <div class="panel__body">
+            <div class="grid-2">
+              <label class="switch"><input type="checkbox" data-open><span class="switch__track"></span> Aceitar novos pedidos</label>
+              <div class="row"><button class="btn btn--ghost btn--sm" type="button" data-pause>Pausar agora</button><button class="btn btn--ghost btn--sm" type="button" data-pause-indef>Pausar com motivo</button></div>
+            </div>
+            <div class="field-row field-row--3 mt-3">
+              <div class="field"><label for="op-capacity">Capacidade da chapa</label><input class="input" id="op-capacity" type="number" min="1" max="60" data-field="capacity"></div>
+              <div class="field"><label for="op-prep">Base de preparo (min)</label><input class="input" id="op-prep" type="number" min="5" max="90" data-field="prepBaseMin"></div>
+              <div class="field"><label for="op-delivery">Base de entrega (min)</label><input class="input" id="op-delivery" type="number" min="10" max="120" data-field="deliveryBaseMin"></div>
+            </div>
+            <div class="field-row field-row--3 mt-2">
+              <div class="field"><label for="op-min">Pedido mínimo</label><input class="input" id="op-min" type="number" min="0" step="1" data-field="minOrder"></div>
+              <div class="field"><label for="op-free">Frete grátis acima de</label><input class="input" id="op-free" type="number" min="0" step="1" data-field="freeDeliveryAbove"></div>
+              <div class="field"><label for="op-cutoff">Último pedido às</label><input class="input" id="op-cutoff" type="time" data-field="acceptUntil"></div>
+            </div>
+            <div class="btn-row mt-3"><button class="btn btn--primary btn--sm" type="button" data-save-operation>Salvar operação</button><span class="hint">Auditado com usuário, horário e valor anterior. A demonstração aceita pedidos fora da janela para permitir teste.</span></div>
+          </div>
+        </section>
+
+        <section class="panel mt-2">
+          <div class="panel__head"><h2>Horários</h2><button class="btn btn--ghost btn--sm" type="button" data-save-hours>Salvar horários</button></div>
+          <div class="panel__body">
+            <div class="table-wrap"><table class="table" style="min-width:0"><thead><tr><th>Dia</th><th>Abre</th><th>Fecha</th><th>Status</th></tr></thead><tbody data-hours></tbody></table></div>
+            <p class="hint mt-2">Terça é fechado por padrão. Feriados e exceções ficam como pendência operacional.</p>
+          </div>
+        </section>
+
+        <section class="panel mt-2">
+          <div class="panel__head"><h2>Cardápio e preços</h2><span class="tag">servidor recalcula</span></div>
+          <div class="panel__body">
+            <div class="ops-toolbar"><input class="input ops-search" type="search" placeholder="Buscar item" data-menu-search><span class="ops-note" data-menu-count>…</span></div>
+            <div data-menu-editor></div>
+          </div>
+        </section>
+
+        <section class="panel mt-2">
+          <div class="panel__head"><h2>Bairros e taxas</h2><span class="tag">entrega</span></div>
+          <div class="panel__body">
+            <div class="table-wrap"><table class="table" style="min-width:0"><caption class="visually-hidden">Bairros, taxas, pedido mínimo e tempo estimado</caption><thead><tr><th scope="col">Bairro</th><th scope="col">Taxa</th><th scope="col">Mínimo</th><th scope="col">ETA</th><th scope="col"><span class="visually-hidden">Ação</span></th></tr></thead><tbody data-zones></tbody></table></div>
+          </div>
+        </section>
+      </div>
+
+      <aside class="ops-side">
+        <section class="panel">
+          <div class="panel__head"><h3>Alertas</h3><span class="tag tag--mustard">agora</span></div>
+          <div class="panel__body" data-alerts></div>
+        </section>
+        <section class="panel">
+          <div class="panel__head"><h3>Equipe e acesso</h3><span class="tag">privilégio mínimo</span></div>
+          <div class="panel__body stack" data-team></div>
+        </section>
+        <section class="panel">
+          <div class="panel__head"><h3>Últimas ações</h3><span class="tag">auditoria</span></div>
+          <div class="panel__body" data-audit></div>
+        </section>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

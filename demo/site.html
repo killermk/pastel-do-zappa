@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="fogo">
+<head><meta name="publicado-para-ver" content="04/12/2026 12:47 (Brasília), GitHub Pages, commit 33ed77c">
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.tile.openstreetmap.org https://tile.openstreetmap.org; font-src 'self'; connect-src 'self' https://raw.githubusercontent.com https://api.github.com https://router.project-osrm.org; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pastel do Zappa · cardápio e pedidos</title>
+  <meta name="description" content="Peça seu pastel no Pastel do Zappa, em Guaratinguetá. Entrega, retirada ou mesa, com Pix, cartão ou dinheiro.">
+  <meta name="theme-color" content="#cf3521">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/anton-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/img/hero-noite.webp" as="image" type="image/webp">
+  <link rel="stylesheet" href="assets/css/zappa.css">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/vendor/leaflet.css">
+  <link rel="stylesheet" href="assets/css/premium.css">
+  <link rel="stylesheet" href="assets/css/comanda.css">
+  <link rel="stylesheet" href="assets/css/map.css">
+  <script src="assets/js/shell.js" defer></script>
+  <script src="assets/js/store.js" defer></script>
+  <script src="assets/js/vendor/qrcode.js" defer></script>
+  <script src="assets/js/vendor/leaflet.js" defer></script>
+  <script src="assets/js/map.js" defer></script>
+  <script src="assets/js/ui.js" defer></script>
+  <script src="assets/js/site.js" defer></script>
+  <script src="assets/js/motion.js" defer></script>
+</head>
+<body data-chrome="public" data-title="Pastel do Zappa · cardápio e pedidos">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="shop-head">
+    <div class="shop-strip">
+      <div class="container">
+        <span><span data-brand-address>R. Guaranís, 471 · Pedregulho · Guaratinguetá/SP</span></span>
+        <span><a href="tel:+5512997082581" data-brand-phone>+55 12 99708-2581</a> · <a href="https://instagram.com/pasteldozappa" target="_blank" rel="noopener" data-brand-instagram>@pasteldozappa</a></span>
+      </div>
+    </div>
+    <div class="container shop-nav">
+      <a class="shop-logo" href="site.html?tenant=zappa" aria-label="Pastel do Zappa, início">
+        <span class="shop-logo__mark" data-brand-mark>Z</span>
+        <span><strong data-brand-name>Pastel do Zappa</strong><small data-brand-descriptor>Pastelaria de feira</small></span>
+      </a>
+      <nav class="shop-nav__links" id="shop-nav-mobile" data-shop-nav aria-label="Navegação do site">
+        <button type="button" data-open-menu><span>Cardápio</span><span aria-hidden="true">↗</span></button>
+        <button type="button" data-open-menu data-menu-combos><span>Combos</span><span aria-hidden="true">↗</span></button>
+        <button type="button" data-open-house><span>A casa</span><span aria-hidden="true">↗</span></button>
+        <button type="button" data-open-club><span>Clube</span><span aria-hidden="true">↗</span></button>
+        <a href="app.html?tenant=zappa">App</a>
+      </nav>
+      <div class="row">
+        <button class="btn btn--ghost btn--sm" type="button" data-track-open>Meu pedido</button>
+        <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="shop-nav-mobile" aria-label="Abrir menu">
+          <span></span><span></span>
+        </button>
+        <button class="cart-btn" type="button" data-cart-open aria-label="Abrir carrinho">
+          Comanda <span class="cart-btn__count" data-cart-count>0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="shop-hero shop-hero--cinema" style="background-image:url('assets/img/hero-noite.webp')">
+      <div class="container">
+        <div class="shop-hero__cinema">
+          <div class="shop-hero__copy" data-reveal>
+            <p class="eyebrow eyebrow--light" data-brand-place>Guaratinguetá · Pedregulho</p>
+            <h1>Massa fina. Recheio até a borda. <em>Feito na hora.</em></h1>
+            <p class="lede">O pastel de feira que a cidade conhece, agora com a operação inteira por trás. Peça para receber, retirar no balcão ou comer na mesa.</p>
+            <div class="shop-hero__meta">
+              <span data-brand-rating-block>★ <span data-brand-rating>4,8</span> · <span data-brand-reviews>347</span> avaliações</span>
+              <span data-open-state><span class="status status--pronto"><span data-open-label>Aberto agora</span></span></span>
+              <span>entrega 35 a 50 min</span>
+            </div>
+            <div class="shop-hero__actions">
+              <button class="btn btn--primary" type="button" data-open-menu>Montar meu pedido <span class="btn__plus" aria-hidden="true">+</span></button>
+              <button class="btn btn--dark" type="button" data-track-open>Já pedi, quero acompanhar</button>
+            </div>
+            <p class="hero__hint" style="margin-top:1rem;color:#cbb79f">Demonstração funcional · cardápio e preços sintéticos. Nenhum pedido real é feito.</p>
+          </div>
+
+          <aside class="shop-ticket">
+            <p class="eyebrow">A casa agora</p>
+            <h2 data-open-label>Aberto para demonstração</h2>
+            <p class="small muted" data-open-detail>fora do horário real · abre hoje às 17:00</p>
+            <div class="shop-ticket__rows">
+              <div class="shop-ticket__row"><span>Entrega</span><strong data-rail-eta>35 a 50 min</strong></div>
+              <div class="shop-ticket__row"><span>Retirada</span><strong>~25 min</strong></div>
+              <div class="shop-ticket__row"><span>Pedido mínimo</span><strong data-rail-min>R$ 25,00</strong></div>
+              <div class="shop-ticket__row"><span>Pagamento</span><strong>Pix, cartão ou dinheiro</strong></div>
+            </div>
+            <button class="btn btn--dark btn--block" type="button" data-open-menu>Ver o cardápio <span class="btn__plus" aria-hidden="true">+</span></button>
+            <p class="hint mt-2">Cardápio demonstrativo. Confirme o cardápio real com a casa.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <div class="ticker" aria-hidden="true">
+      <span class="ticker__label">Na chapa</span>
+      <div class="ticker__track" data-brand-ticker>
+        <span>Cardápio da casa</span><span>Feito na hora</span><span>Na chapa</span><span>Cardápio da casa</span><span>Feito na hora</span><span>Na chapa</span>
+      </div>
+    </div>
+
+    <section class="section section--tight">
+      <div class="container">
+        <div class="section-head" style="margin-bottom:1.2rem">
+          <p class="section-head__note">Assinatura<br>Os três da casa</p>
+          <div>
+            <h2>O que sai da chapa primeiro.</h2>
+            <p class="lede mt-3">Fotos ilustrativas, receita demonstrativa. O que não muda é a lógica: massa fina, recheio generoso e produção na hora.</p>
+          </div>
+        </div>
+        <div class="signature-grid" data-signature></div>
+      </div>
+    </section>
+
+    <section class="section section--tight" id="entradas" aria-labelledby="entradas-title">
+      <div class="container">
+        <div class="section-head" style="margin-bottom:1.4rem">
+          <p class="section-head__note">Três portas<br>Uma noite inteira</p>
+          <div>
+            <h2 id="entradas-title">O que você quer abrir?</h2>
+            <p class="lede mt-3">Cada coisa no seu lugar. O cardápio vira uma comanda sobre a página, a casa vira uma sala de leitura e o clube vira um extrato. Sem rolagem infinita.</p>
+          </div>
+        </div>
+        <div class="door-grid">
+          <button class="door" type="button" data-open-menu>
+            <span class="door__index">01</span>
+            <span class="door__body">
+              <span class="door__eyebrow">Chapa quente</span>
+              <strong>Cardápio</strong>
+              <span>17 itens, busca, combos e esgotados em tempo real.</span>
+            </span>
+            <span class="door__action">Abrir comanda <span aria-hidden="true">+</span></span>
+          </button>
+          <button class="door" type="button" data-open-house>
+            <span class="door__index">02</span>
+            <span class="door__body">
+              <span class="door__eyebrow" data-brand-district>Pedregulho</span>
+              <strong>A casa</strong>
+              <span>Horário, endereço, telefone, fotos e o que dizem da chapa.</span>
+            </span>
+            <span class="door__action">Entrar na casa <span aria-hidden="true">↗</span></span>
+          </button>
+          <button class="door" type="button" data-open-club>
+            <span class="door__index">03</span>
+            <span class="door__body">
+              <span class="door__eyebrow">Clube <span data-brand-article>do</span> <span data-brand-short>Zappa</span></span>
+              <strong>Clube</strong>
+              <span>Pastéis, pontos, missões e o próximo pastel grátis.</span>
+            </span>
+            <span class="door__action">Abrir extrato <span aria-hidden="true">↗</span></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="confirm hidden" id="confirmacao" aria-live="polite">
+      <div class="container">
+        <div class="confirm__box" data-confirm-box></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="container">
+      <div class="site-foot__grid">
+        <div>
+          <h3 data-brand-name>Pastel do Zappa</h3>
+          <p data-brand-subtagline></p>
+          <p class="mono small mt-2" data-brand-address></p>
+          <p class="mono small"><span data-brand-phone></span></p>
+        </div>
+        <div>
+          <h3>Pedir</h3>
+          <p><button class="linkish" type="button" data-open-menu>Cardápio</button></p>
+          <p><a href="app.html?tenant=zappa">App do cliente</a></p>
+          <p><a href="pedido.html?tenant=zappa">Acompanhar pedido</a></p>
+          <p><a href="corrida.html?tenant=zappa">Corrida <span data-brand-article>do</span> <span data-brand-short>Zappa</span></a></p>
+        </div>
+        <div>
+          <h3>A casa</h3>
+          <p><button class="linkish" type="button" data-open-house>Endereço e horário</button></p>
+          <p><a href="https://instagram.com/pasteldozappa" target="_blank" rel="noopener" data-brand-instagram>Instagram</a></p>
+          <p><button class="linkish" type="button" data-open-club>Clube e Pastéis</button></p>
+        </div>
+        <div>
+          <h3>Equipe</h3>
+          <p><a href="painel.html?tenant=zappa">Área da equipe</a></p>
+          <p><a href="cozinha.html?tenant=zappa">Cozinha</a></p>
+          <p><a href="entregas.html?tenant=zappa">Entregas</a></p>
+          <p><a href="index.html?tenant=zappa">Apresentação</a></p>
+        </div>
+      </div>
+      <div class="site-foot__bottom">
+        <span>© <span data-year></span> <span data-brand-name>Pastel do Zappa</span> · demonstração</span>
+        <span>Dados públicos: endereço, telefone e horário. Cardápio e preços demonstrativos.</span>
+        <span><a href="../index.html" data-dossier-link>Dossiê</a> · <a href="console.html?tenant=zappa">Console</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="site-layer" id="cardapio" hidden>
+    <div class="site-layer__scrim" data-layer-close></div>
+    <section class="order-layer" role="dialog" aria-modal="true" aria-labelledby="menu-title" tabindex="-1">
+      <header class="order-layer__top">
+        <div>
+          <p class="eyebrow">Comanda aberta · <span data-menu-category-label>Tudo</span> · <span class="order-layer__count" data-menu-result aria-live="polite">17 opções</span></p>
+          <h2 id="menu-title">Escolha o recheio.</h2>
+        </div>
+        <div class="order-layer__top-actions">
+          <button class="layer-close" type="button" data-layer-close aria-label="Fechar cardápio"><span>Fechar</span><span aria-hidden="true">×</span></button>
+        </div>
+      </header>
+      <div class="order-layer__body">
+        <aside class="order-layer__rail">
+          <div class="menu-rail__block">
+            <div class="order-rail" data-order-rail>
+              <div class="order-rail__mode" role="group" aria-label="Como você quer receber">
+                <button type="button" data-rail-mode="entrega" aria-pressed="true">Entrega</button>
+                <button type="button" data-rail-mode="retirada" aria-pressed="false">Retirada</button>
+                <button type="button" data-rail-mode="mesa" aria-pressed="false">Na mesa</button>
+              </div>
+              <div class="order-rail__field">
+                <label for="rail-zone">Bairro</label>
+                <select id="rail-zone" data-rail-zone></select>
+              </div>
+              <div class="order-rail__eta"><span>previsão para agora</span><strong data-rail-eta>35 a 50 min</strong></div>
+            </div>
+            <div class="closed-banner hidden" data-closed-banner role="status"></div>
+          </div>
+          <label class="menu-search">
+            <span class="menu-search__label">Buscar na chapa</span>
+            <span class="menu-search__field">
+              <input class="input" type="search" placeholder="Sabor, ingrediente, fome…" data-search autocomplete="off" aria-label="Buscar no cardápio">
+              <kbd aria-hidden="true">/</kbd>
+            </span>
+          </label>
+          <div class="menu-quick" data-quick-filters aria-label="Filtros rápidos"></div>
+          <div class="menu-filters">
+            <label class="menu-sort"><span>Ordenar</span><select data-menu-sort><option value="casa">da casa</option><option value="preco">preço</option><option value="tempo">tempo</option><option value="nome">nome</option></select></label>
+            <label class="menu-soldout"><input type="checkbox" data-show-soldout checked aria-label="Mostrar itens esgotados"><span class="switch__track"></span><span>Mostrar esgotados</span></label>
+          </div>
+          <div class="category-tabs" role="tablist" aria-label="Categorias do cardápio" data-categories></div>
+          <div class="menu-cart-stub" data-menu-cart aria-live="polite"></div>
+        </aside>
+        <div class="order-layer__scroll" data-menu-scroll>
+          <div class="menu-spotlight" data-menu-spotlight></div>
+          <div class="menu-heading">
+            <p class="eyebrow" data-menu-kicker>Da chapa</p>
+            <h3 data-menu-heading>Tudo na chapa</h3>
+          </div>
+          <div class="menu-list" data-menu-grid></div>
+          <p class="hint menu-footnote" data-menu-footnote>Cardápio demonstrativo · confirme o cardápio real com a casa antes de publicar.</p>
+        </div>
+      </div>
+      <footer class="order-layer__mobile-bar">
+        <span><strong data-menu-total>R$ 0,00</strong><small data-menu-count>0 itens</small></span>
+        <button class="btn btn--primary" type="button" data-cart-open>Ver comanda <span data-cart-count>0</span></button>
+      </footer>
+    </section>
+  </div>
+
+  <div class="site-layer site-layer--story" id="acasa" hidden>
+    <div class="site-layer__scrim" data-layer-close></div>
+    <section class="story-layer" role="dialog" aria-modal="true" aria-labelledby="house-title" tabindex="-1">
+      <header class="story-layer__top">
+        <div>
+          <p class="eyebrow">A casa · <span data-brand-place>Guaratinguetá · Pedregulho</span></p>
+          <h2 id="house-title">Do <span data-brand-district>Pedregulho</span> para a cidade.</h2>
+        </div>
+        <button class="layer-close" type="button" data-layer-close aria-label="Fechar a casa"><span>Fechar</span><span aria-hidden="true">×</span></button>
+      </header>
+      <div class="story-layer__scroll">
+        <p class="lede">Uma pastelaria de bairro com operação de verdade: chapa quente, equipe na cozinha, entrega de moto e clientes que voltam. O endereço, o telefone e o horário abaixo são dados públicos do <span data-brand-name>Pastel do Zappa</span>.</p>
+        <div class="story-layer__grid">
+          <figure class="story-layer__photo">
+            <img src="assets/img/massa.webp" alt="Massa fresca sendo fechada com o dedo" width="1400" height="1000">
+            <figcaption>Massa da casa · imagem ilustrativa</figcaption>
+          </figure>
+          <div class="story-layer__facts">
+            <div>
+              <h3>Horário</h3>
+              <table class="hours-table" data-hours></table>
+            </div>
+            <div>
+              <h3>Onde estamos</h3>
+              <p class="small mt-1"><span data-brand-address></span></p>
+              <p class="small mt-2"><a class="link-arrow" href="https://www.google.com/maps/search/?api=1&amp;query=Pastel+do+Zappa+Guaratingueta" target="_blank" rel="noopener" data-brand-maps>Abrir no mapa ↗</a></p>
+              <p class="small mt-3"><strong>Fale com a casa</strong><br><a href="tel:+5512997082581" data-brand-phone></a><br><a href="https://instagram.com/pasteldozappa" target="_blank" rel="noopener" data-brand-instagram></a></p>
+            </div>
+          </div>
+        </div>
+        <div class="house-map" data-house-map role="application" aria-label="Mapa da casa e das zonas de entrega"></div>
+        <div class="story-layer__gallery gallery">
+          <figure><img src="assets/img/galeria-1.webp" alt="Pastéis dourados recém-fritos em uma bandeja" loading="lazy" width="1200" height="900"><figcaption>Massa dourada, recheio até a borda</figcaption></figure>
+          <figure><img src="assets/img/galeria-3.webp" alt="Pastéis cortados ao meio mostrando o recheio" loading="lazy" width="1200" height="900"><figcaption>O corte que mostra o recheio</figcaption></figure>
+          <figure><img src="assets/img/massa.webp" alt="Massa fresca sendo fechada com o dedo" loading="lazy" width="1200" height="900"><figcaption>A massa ainda crua, do jeito certo</figcaption></figure>
+        </div>
+        <div class="review-row" data-reviews></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="site-layer site-layer--story" id="clube" hidden>
+    <div class="site-layer__scrim" data-layer-close></div>
+    <section class="story-layer story-layer--club" role="dialog" aria-modal="true" aria-labelledby="club-title" tabindex="-1">
+      <header class="story-layer__top">
+        <div>
+          <p class="eyebrow">Clube <span data-brand-article>do</span> <span data-brand-short>Zappa</span></p>
+          <h2 id="club-title">Cada real vira ponto. Cada pedido vira Pastel.</h2>
+        </div>
+        <button class="layer-close" type="button" data-layer-close aria-label="Fechar o clube"><span>Fechar</span><span aria-hidden="true">×</span></button>
+      </header>
+      <div class="story-layer__scroll">
+        <div class="club-layer__grid">
+          <div>
+            <p class="lede">No clube, você acumula pontos, ganha Pastéis e troca por pastel, desconto e combo. O jogo também rende Pastéis, validados no sistema, não no aparelho.</p>
+            <div class="club-layer__rules">
+              <div><span class="mono">01</span><strong>Peça</strong><p>1 ponto a cada R$ 1 e 1 Pastel a cada R$ 5.</p></div>
+              <div><span class="mono">02</span><strong>Junte</strong><p>Missões e corrida rendem Pastéis com teto diário.</p></div>
+              <div><span class="mono">03</span><strong>Troque</strong><p>Pastel, desconto ou combo no app, com regra e validade.</p></div>
+            </div>
+          </div>
+          <aside class="club-layer__balance">
+            <span class="eyebrow eyebrow--light">Seu saldo nesta demonstração</span>
+            <strong data-club-pasteis>0 Pastéis</strong>
+            <p class="small">Pastéis virtuais. Não valem dinheiro, não são transferíveis e não podem ser comprados.</p>
+            <a class="btn btn--light" href="app.html?tenant=zappa">Abrir meu clube</a>
+            <a class="btn btn--on-dark" href="corrida.html?tenant=zappa">Jogar agora</a>
+          </aside>
+        </div>
+        <p class="hint mt-3">Regras completas no app e no dossiê. A demonstração não concede prêmio real.</p>
+      </div>
+    </section>
+  </div>
+
+  <button class="mobile-cart" type="button" data-cart-open>
+    <span>Ver comanda</span>
+    <span><span data-cart-count>0</span> itens</span>
+  </button>
+</body>
+</html>

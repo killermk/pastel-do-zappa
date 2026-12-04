@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="fogo">
+<head><meta name="publicado-para-ver" content="04/12/2026 12:47 (Brasília), GitHub Pages, commit 33ed77c">
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.tile.openstreetmap.org https://tile.openstreetmap.org; font-src 'self'; connect-src 'self' https://raw.githubusercontent.com https://api.github.com https://router.project-osrm.org; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entregas · Pastel do Zappa</title>
+  <meta name="description" content="Entregas do Pastel do Zappa: atribuição, rota, ETA, falha e confirmação por código.">
+  <meta name="theme-color" content="#19130f">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/anton-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/zappa.css">
+  <link rel="stylesheet" href="assets/css/ops.css">
+  <link rel="stylesheet" href="assets/css/vendor/leaflet.css">
+  <script src="assets/js/shell.js" defer></script>
+  <script src="assets/js/store.js" defer></script>
+  <script src="assets/js/ui.js" defer></script>
+  <script src="assets/js/vendor/leaflet.js" defer></script>
+  <script src="assets/js/map.js" defer></script>
+  <script src="assets/js/entregas.js" defer></script>
+  <link rel="stylesheet" href="assets/css/premium.css">
+  <link rel="stylesheet" href="assets/css/map.css">
+  <script src="assets/js/motion.js" defer></script>
+</head>
+<body class="ops-body" data-chrome="ops" data-role="entregador" data-title="Entregas · Pastel do Zappa">
+  <div class="demo-bar-slot" aria-hidden="true"></div>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <main class="container ops" id="conteudo">
+    <header class="ops-head">
+      <div>
+        <p class="eyebrow">Operação · entregas</p>
+        <h1>Da chapa para a porta.</h1>
+        <p class="ops-head__sub">Atribuição, rota, ETA e confirmação por código · <span class="connection" data-connection>conectado</span></p>
+      </div>
+      <div class="ops-actions">
+        <a class="btn btn--ghost btn--sm" href="cozinha.html?tenant=zappa">Cozinha</a>
+        <a class="btn btn--ghost btn--sm" href="atendimento.html?tenant=zappa">Atendimento</a>
+        <a class="btn btn--primary btn--sm" href="entregas.html?tenant=zappa">Atualizar</a>
+      </div>
+    </header>
+
+    <section class="ops-kpis" aria-label="Resumo das entregas">
+      <div class="kpi"><span class="kpi__label">Entregas ativas</span><span class="kpi__value" data-kpi-active>0</span><span class="kpi__hint">prontas ou em rota</span></div>
+      <div class="kpi"><span class="kpi__label">Sem entregador</span><span class="kpi__value" data-kpi-queue>0</span><span class="kpi__hint">precisam de atribuição</span></div>
+      <div class="kpi kpi--accent"><span class="kpi__label">Em rota</span><span class="kpi__value" data-kpi-route>0</span><span class="kpi__hint">a caminho agora</span></div>
+      <div class="kpi"><span class="kpi__label">Falhas</span><span class="kpi__value" data-kpi-failed>0</span><span class="kpi__hint">precisam de decisão</span></div>
+      <div class="kpi"><span class="kpi__label">Online</span><span class="kpi__value" data-kpi-online>0</span><span class="kpi__hint">entregadores disponíveis</span></div>
+    </section>
+
+    <section class="panel ops-map" aria-labelledby="mapa-title">
+      <div class="panel__head">
+        <div><h2 id="mapa-title">Mapa da noite</h2><span class="ops-note">Arraste, aproxime e clique no pino para abrir o pedido. Sem GPS real.</span></div>
+        <span class="tag tag--mustard">OpenStreetMap</span>
+      </div>
+      <div class="panel__body" style="padding:0">
+        <div class="delivery-map" data-delivery-map role="application" aria-label="Mapa funcional de entregas por bairro"></div>
+        <div class="ops-map__legend">
+          <span><i class="ops-map__dot ops-map__dot--ink"></i>A chapa</span>
+          <span><i class="ops-map__dot"></i>Pedido em rota</span>
+          <span><i class="ops-map__dot ops-map__dot--mustard"></i>Pronto ou entregador</span>
+          <span>Zonas e rotas demonstrativas</span>
+        </div>
+        <div class="ops-map__zones" data-map-zone-list aria-label="Zonas de entrega"></div>
+      </div>
+    </section>
+
+    <div class="ops-layout">
+      <div>
+        <section class="ops-section" style="margin-top:0">
+          <div class="ops-section__head"><div><h2>Precisam de entregador</h2><p class="ops-note">Pedidos prontos, com endereço e sem rota.</p></div><span class="tag tag--mustard" data-queue-label>…</span></div>
+          <div class="delivery-board" data-queue></div>
+        </section>
+
+        <section class="ops-section">
+          <div class="ops-section__head"><div><h2>Em rota</h2><p class="ops-note">O cliente vê o código no acompanhamento.</p></div></div>
+          <div class="delivery-board" data-route></div>
+        </section>
+
+        <section class="ops-section">
+          <div class="ops-section__head"><div><h2>Falhas e reatribuição</h2><p class="ops-note">Cliente ausente, endereço ou recusa.</p></div></div>
+          <div class="delivery-board" data-failed></div>
+        </section>
+
+        <section class="ops-section">
+          <div class="ops-section__head"><div><h2>Concluídas hoje</h2></div><span class="tag tag--chive" data-done-label>…</span></div>
+          <div class="table-wrap" data-done-wrap>
+            <table class="table"><thead><tr><th>Pedido</th><th>Cliente</th><th>Entregador</th><th>Bairro</th><th>Concluída</th><th class="num">Total</th></tr></thead><tbody data-done></tbody></table>
+          </div>
+          <div data-done-empty></div>
+        </section>
+      </div>
+
+      <aside class="ops-side">
+        <section class="panel">
+          <div class="panel__head"><h3>Entregadores</h3><span class="tag">agora</span></div>
+          <div class="panel__body stack" data-couriers></div>
+        </section>
+        <section class="panel">
+          <div class="panel__head"><h3>Regra de confirmação</h3></div>
+          <div class="panel__body"><p class="small">O entregador não vê o código. O cliente informa os quatro dígitos; após cinco tentativas, o código bloqueia e a contingência é acionada.</p><p class="small mt-2">Falha não apaga a entrega: registra ocorrência, libera o entregador e permite reatribuir ou cancelar com estorno.</p></div>
+        </section>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

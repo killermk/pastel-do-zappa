@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="fogo">
+<head><meta name="publicado-para-ver" content="04/12/2026 12:47 (Brasília), GitHub Pages, commit 33ed77c">
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.tile.openstreetmap.org https://tile.openstreetmap.org; font-src 'self'; connect-src 'self' https://raw.githubusercontent.com https://api.github.com https://router.project-osrm.org; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Acompanhar pedido · Pastel do Zappa</title>
+  <meta name="description" content="Acompanhe o pedido do Pastel do Zappa em tempo real: produção, entrega, pagamento e código de confirmação.">
+  <meta name="theme-color" content="#d63b26">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/anton-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/zappa.css">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/pedido.css">
+  <link rel="stylesheet" href="assets/css/vendor/leaflet.css">
+  <script src="assets/js/shell.js" defer></script>
+  <script src="assets/js/store.js" defer></script>
+  <script src="assets/js/vendor/qrcode.js" defer></script>
+  <script src="assets/js/vendor/leaflet.js" defer></script>
+  <script src="assets/js/map.js" defer></script>
+  <script src="assets/js/ui.js" defer></script>
+  <script src="assets/js/pedido.js" defer></script>
+  <link rel="stylesheet" href="assets/css/premium.css">
+  <link rel="stylesheet" href="assets/css/map.css">
+  <script src="assets/js/motion.js" defer></script>
+</head>
+<body data-chrome="public" data-title="Acompanhar pedido · Pastel do Zappa">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="shop-head">
+    <div class="shop-strip">
+      <div class="container">
+        <span><span data-brand-address></span></span>
+        <span><span data-brand-phone></span> · <span data-brand-instagram></span></span>
+      </div>
+    </div>
+    <div class="container shop-nav">
+      <a class="shop-logo" href="site.html?tenant=zappa" aria-label="Pastel do Zappa, início">
+        <span class="shop-logo__mark" data-brand-mark>Z</span>
+        <span><strong data-brand-name>Pastel do Zappa</strong><small data-brand-descriptor>Pastelaria de feira</small></span>
+      </a>
+      <nav class="shop-nav__links" aria-label="Navegação">
+        <a href="site.html?tenant=zappa#cardapio">Cardápio</a>
+        <a href="app.html?tenant=zappa">App</a>
+        <a href="fidelidade.html?tenant=zappa">Clube</a>
+      </nav>
+      <a class="btn btn--dark btn--sm" href="site.html?tenant=zappa">Pedir de novo</a>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="track">
+      <div class="container" data-track-root>
+        <div class="track-form">
+          <p class="eyebrow" style="justify-content:center">Acompanhamento</p>
+          <h1>Cadê meu pastel?</h1>
+          <p class="lede" style="margin-inline:auto">Informe o código do pedido para ver a produção, o pagamento e o código de entrega.</p>
+          <form data-track-form>
+            <input class="input" name="code" placeholder="ZP-0000" aria-label="Código do pedido" autocomplete="off" required>
+            <button class="btn btn--primary" type="submit">Buscar</button>
+          </form>
+          <p class="hint mt-2">O código aparece na confirmação do pedido e no app.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="container">
+      <div class="site-foot__bottom" style="margin-top:0;border-top:0">
+        <span>© <span data-year></span> <span data-brand-name>Pastel do Zappa</span> · demonstração</span>
+        <span>Dados sintéticos · nenhuma entrega real</span>
+        <span><a href="index.html?tenant=zappa">Apresentação</a> · <a href="site.html?tenant=zappa">Cardápio</a></span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

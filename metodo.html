@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta name="publicado-para-ver" content="04/12/2026 12:47 (Brasília), GitHub Pages, commit 33ed77c">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Método · Dossiê Pastel do Zappa</title>
+  <meta name="description" content="Fases, portões de qualidade, testes, backlog e evidências do Pastel do Zappa.">
+  <meta name="theme-color" content="#19130f">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/anton-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script src="assets/js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="dossier-head"><div class="container dossier-head__inner">
+    <a class="brand" href="index.html"><span class="brand__mark"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:1.25rem;height:1.25rem"><path d="M5.5 5h13L7.5 19h12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/><circle cx="19.6" cy="5.4" r="1.4" fill="currentColor"/></svg></span><span><strong>Pastel do Zappa</strong><small>dossiê do ecossistema</small></span></a>
+    <nav class="dossier-nav" data-dossier-nav aria-label="Dossiê"></nav>
+  </div></header>
+
+  <main class="container dossier" id="conteudo">
+    <aside class="rail" data-rail aria-label="Nesta página"></aside>
+    <article class="content">
+      <p class="eyebrow">Método · o que foi feito e o que falta</p>
+      <h1>Sem evidência, é só tela.</h1>
+      <p class="lede">O projeto separa demonstração de produto. A vitrine está validada no navegador; o backend, o pagamento real e a operação assistida continuam pendentes. Cada fase tem critério de aceite e condição para avançar.</p>
+
+      <h2 id="fases">Fases</h2>
+      <table>
+        <thead><tr><th>Fase</th><th>Entrega</th><th>Estado</th><th>Condição para avançar</th></tr></thead>
+        <tbody>
+          <tr><td>00 · Inventário</td><td>Prompt master, fontes públicas, estado do repositório</td><td><span class="state state--valid">Validado</span></td><td>Lacunas registradas</td></tr>
+          <tr><td>01 · Requisitos</td><td>Papéis, regras, canais, escopo</td><td><span class="state state--partial">Parcial</span></td><td>Cardápio e operação reais confirmados</td></tr>
+          <tr><td>02 · Arquitetura</td><td>Stack, módulos, dados, falhas e TCO</td><td><span class="state state--proposal">Proposta</span></td><td>Revisão técnica e decisão de fornecedor</td></tr>
+          <tr><td>03 · Design</td><td>Fogo Alto, telas, componentes, acessibilidade</td><td><span class="state state--valid">Validado na vitrine</span></td><td>Validação visual com a casa</td></tr>
+          <tr><td>04 · Fundação</td><td>Repositório, Pages, dados, scripts</td><td><span class="state state--valid">Validado</span></td><td>Link público e verificação</td></tr>
+          <tr><td>05-07 · Fluxo comercial</td><td>Catálogo, carrinho, checkout, pedido, Pix simulado</td><td><span class="state state--valid">Validado na vitrine</span></td><td>Provedor real e backend</td></tr>
+          <tr><td>08-10 · Operação</td><td>Cozinha, atendimento, entregas, papéis</td><td><span class="state state--valid">Validado na vitrine</span></td><td>Equipamento e teste real</td></tr>
+          <tr><td>11-13 · Retaguarda</td><td>Estoque, financeiro, clube e Pastéis</td><td><span class="state state--valid">Validado na vitrine</span></td><td>Fichas reais e validação jurídica</td></tr>
+          <tr><td>14-17 · Diferenciais</td><td>Jogo, marketing, BI, console</td><td><span class="state state--valid">Validado na vitrine</span></td><td>Dados reais e governança</td></tr>
+          <tr><td>18-20 · Liberação</td><td>Segurança, testes integrais, piloto, estabilização</td><td><span class="state state--pending">Pendente</span></td><td>Portões A-E com evidência</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="portoes">Portões de qualidade</h2>
+      <table>
+        <thead><tr><th>Portão</th><th>Critério</th><th>Evidência atual</th><th>Veredito</th></tr></thead>
+        <tbody>
+          <tr><td>A · operação básica</td><td>Catálogo, carrinho, checkout, pedido e confirmação correta</td><td>Fluxo executado em Chromium headless com Pix simulado</td><td><span class="state state--valid">Aprovado na vitrine</span></td></tr>
+          <tr><td>B · operação real</td><td>Cozinha, atendimento, impressão/manual, retirada/entrega</td><td>Interface e regra validadas; impressão física não testada</td><td><span class="state state--partial">Parcial</span></td></tr>
+          <tr><td>C · integridade financeira</td><td>Cancelamento, reembolso, conciliação e duplicidade</td><td>Estorno e conciliação simulados; provedor real ausente</td><td><span class="state state--partial">Parcial</span></td></tr>
+          <tr><td>D · estoque e fidelidade</td><td>Reserva, consumo, liberação, pontos e recompensa</td><td>Fluxo e livro-razão validados no navegador</td><td><span class="state state--valid">Aprovado na vitrine</span></td></tr>
+          <tr><td>E · liberação</td><td>Segurança, acessibilidade, desempenho, backup, piloto e rollback</td><td>Não executado em ambiente real</td><td><span class="state state--pending">Pendente</span></td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="testes">Plano de testes</h2>
+      <table>
+        <thead><tr><th>Tipo</th><th>Escopo</th><th>Estado</th></tr></thead>
+        <tbody>
+          <tr><td>Unitário</td><td>Preço, cupom, frete, estados, estoque, saldo</td><td><span class="state state--pending">Sem suíte formal</span></td></tr>
+          <tr><td>Integração</td><td>Pedido → cozinha → entrega → financeiro</td><td><span class="state state--valid">Executado manualmente</span></td></tr>
+          <tr><td>Contrato de API</td><td>Pagamento, webhook, fiscal</td><td><span class="state state--pending">Sem API real</span></td></tr>
+          <tr><td>E2E</td><td>Site, pedido, Pix, cozinha, entrega, app</td><td><span class="state state--valid">Executado em Chromium</span></td></tr>
+          <tr><td>Autorização</td><td>Papéis, acesso a dado, revogação</td><td><span class="state state--partial">Modelado, não testado em servidor</span></td></tr>
+          <tr><td>Concorrência</td><td>Duas compras no último item, duplo clique</td><td><span class="state state--pending">Não testado</span></td></tr>
+          <tr><td>Idempotência</td><td>Checkout e webhook repetidos</td><td><span class="state state--partial">Checkout tem chave; webhook não</span></td></tr>
+          <tr><td>Pagamento</td><td>Pix, cartão, recusa, estorno, conciliação</td><td><span class="state state--pending">Simulado</span></td></tr>
+          <tr><td>Estoque</td><td>Reserva, consumo, perda, ajuste</td><td><span class="state state--valid">Validado na vitrine</span></td></tr>
+          <tr><td>Recompensa</td><td>Limite, sessão, resgate, estorno</td><td><span class="state state--valid">Validado na vitrine</span></td></tr>
+          <tr><td>Segurança</td><td>XSS, CSRF, injeção, rate limit, segredo</td><td><span class="state state--pending">Sem backend</span></td></tr>
+          <tr><td>Acessibilidade</td><td>Teclado, foco, contraste, leitor de tela</td><td><span class="state state--partial">Revisão manual; auditoria pendente</span></td></tr>
+          <tr><td>Desempenho</td><td>Dispositivo modesto, rede lenta</td><td><span class="state state--pending">Não medido</span></td></tr>
+          <tr><td>Backup/restauração</td><td>Exportar, importar, tempo e integridade</td><td><span class="state state--partial">Exportação/importação local; sem banco</span></td></tr>
+          <tr><td>Impressora</td><td>Modelo real, falha, reimpressão, contingência</td><td><span class="state state--pending">Hardware não homologado</span></td></tr>
+          <tr><td>Dispositivos</td><td>Tablet, TV, toque acidental</td><td><span class="state state--pending">Não testado</span></td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="backlog">Backlog classificado</h2>
+      <table>
+        <thead><tr><th>Prioridade</th><th>Itens</th><th>Estado</th></tr></thead>
+        <tbody>
+          <tr><td>Essencial para o piloto</td><td>Cardápio real, checkout, Pix, cozinha, entrega, caixa, estoque, cancelamento, suporte</td><td>Vitrine cobre o fluxo; produção pendente</td></tr>
+          <tr><td>Importante para a operação</td><td>Impressão homologada, mesas, entregadores, cupons, relatórios, permissões</td><td>Interface pronta; integração pendente</td></tr>
+          <tr><td>Evolução posterior</td><td>Marketplace, roteirização, app nativo, fidelidade sofisticada, IA</td><td>Fora do piloto</td></tr>
+          <tr><td>Em avaliação</td><td>Pastéis como moeda, assinatura, clube pago, geofencing</td><td>Depende de jurídico e negócio</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="evidencias">Evidências desta entrega</h2>
+      <ul>
+        <li><strong>Link público:</strong> GitHub Pages, site estático, sem servidor local.</li>
+        <li><strong>Fluxo E2E:</strong> pedido no site, Pix simulado, aceite, produção, entrega, código, pontos e financeiro.</li>
+        <li><strong>White-label:</strong> quatro clientes carregados da mesma base, com temas e cardápios distintos.</li>
+        <li><strong>Jogo:</strong> canvas jogável, sessão e validação de pontuação; recompensa com limite diário.</li>
+        <li><strong>Console:</strong> saúde, integrações, jobs, backup JSON, auditoria e reset.</li>
+        <li><strong>Verificação:</strong> páginas testadas em 1440 px e 390 px, sem erro de console, uma <code>&lt;h1&gt;</code> e sem overflow horizontal.</li>
+        <li><strong>Scripts:</strong> publicação e verificação em <code>scripts/deploy_pages.py</code> e <code>scripts/check_pages.py</code>.</li>
+      </ul>
+
+      <h2 id="proximo">Próximas ações</h2>
+      <ol>
+        <li>Confirmar cardápio, preços, fichas e bairros com a casa.</li>
+        <li>Escolher provedor de pagamento e abrir conta sandbox.</li>
+        <li>Validar fiscal com contador e escolher provedor.</li>
+        <li>Testar impressora e tablet reais; documentar homologação.</li>
+        <li>Definir política de cancelamento, reembolso e Pastéis.</li>
+        <li>Construir backend com autenticação, banco, webhooks e conciliação.</li>
+        <li>Executar Portão E antes de qualquer piloto com cliente real.</li>
+      </ol>
+
+      <div class="callout"><strong>Critério de conclusão:</strong> o produto só será “concluído” quando os fluxos críticos estiverem implementados, os testes executados e aprovados, os pagamentos e integrações validados, a restauração testada e o aceite documentado. A vitrine não cumpre esses critérios sozinha.</div>
+    </article>
+  </main>
+  <footer class="footer"><div class="container"><span>Pastel do Zappa · método</span><span><a href="fontes.html">Próximo: fontes</a></span></div></footer>
+</body>
+</html>

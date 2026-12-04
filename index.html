@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta name="publicado-para-ver" content="04/12/2026 12:47 (Brasília), GitHub Pages, commit 33ed77c">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dossiê · Pastel do Zappa</title>
+  <meta name="description" content="Dossiê do ecossistema digital do Pastel do Zappa: produto, operação, arquitetura, segurança, custos, método e fontes.">
+  <meta name="theme-color" content="#19130f">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/anton-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script src="assets/js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="dossier-head">
+    <div class="container dossier-head__inner">
+      <a class="brand" href="index.html">
+        <span class="brand__mark"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:1.25rem;height:1.25rem"><path d="M5.5 5h13L7.5 19h12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/><circle cx="19.6" cy="5.4" r="1.4" fill="currentColor"/></svg></span>
+        <span><strong>Pastel do Zappa</strong><small>dossiê do ecossistema</small></span>
+      </a>
+      <nav class="dossier-nav" data-dossier-nav aria-label="Dossiê"></nav>
+    </div>
+  </header>
+
+  <main class="container dossier" id="conteudo">
+    <aside class="rail" data-rail aria-label="Nesta página"></aside>
+    <article class="content">
+      <p class="eyebrow">Dossiê · fase 2 · 2 dez 2026</p>
+      <h1>O pastel inteiro, do pedido ao caixa.</h1>
+      <p class="lede">Este dossiê registra a tese, a operação real, a arquitetura proposta e os limites de uma vitrine funcional para o Pastel do Zappa, em Guaratinguetá. A vitrine prova o fluxo; o produto de produção ainda não existe.</p>
+
+      <figure class="dossier-cover">
+        <img src="assets/img/hero-pasteis.webp" alt="Pastéis dourados sobre tábua de madeira" width="1800" height="1200">
+        <figcaption>Imagem ilustrativa · o produto real ainda não foi fotografado</figcaption>
+      </figure>
+
+      <div class="stat-row">
+        <div class="stat"><strong>16</strong><span>páginas funcionais</span></div>
+        <div class="stat"><strong>4</strong><span>clientes white-label</span></div>
+        <div class="stat"><strong>17</strong><span>itens no cardápio</span></div>
+        <div class="stat"><strong>25</strong><span>insumos controlados</span></div>
+      </div>
+
+      <div class="callout callout--ok"><strong>Link público:</strong> <a href="https://killermk.github.io/pastel-do-zappa/demo/">killermk.github.io/pastel-do-zappa/demo/</a>. O site é estático, mora no GitHub Pages e não depende do PC ligado.</div>
+
+      <h2 id="o-que-existe">O que existe hoje</h2>
+      <table>
+        <thead><tr><th>Entrega</th><th>Estado</th><th>Evidência</th></tr></thead>
+        <tbody>
+          <tr><td>Vitrine white-label com 16 páginas</td><td><span class="state state--valid">Validado</span></td><td>Fluxo executado em Chromium headless: pedido, Pix simulado, cozinha, entrega, clube e financeiro.</td></tr>
+          <tr><td>Quatro clientes na mesma base</td><td><span class="state state--valid">Validado</span></td><td>Zappa, Pastel do Porto, Empanada da Serra e um rascunho no Studio.</td></tr>
+          <tr><td>Estado compartilhado por localStorage</td><td><span class="state state--valid">Validado</span></td><td>Pedido do site aparece na cozinha, na entrega, no app e no financeiro.</td></tr>
+          <tr><td>Jogo Corrida do Zappa</td><td><span class="state state--valid">Validado</span></td><td>Canvas jogável, sessão com token, pontuação validada e limite diário.</td></tr>
+          <tr><td>Dados públicos do estabelecimento</td><td><span class="state state--confirmed">Confirmado</span></td><td>Endereço, telefone, nota e horário conferidos em fontes públicas em dez/2026.</td></tr>
+          <tr><td>Cardápio, preços e receitas</td><td><span class="state state--hypothesis">Hipótese</span></td><td>Cardápio demonstrativo; não representa o cardápio real da casa.</td></tr>
+          <tr><td>Backend, pagamentos e fiscal</td><td><span class="state state--pending">Pendente</span></td><td>Não implementados; a vitrine simula o comportamento.</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="o-que-nao-existe">O que esta vitrine não é</h2>
+      <div class="card-grid">
+        <div class="card"><h3>Não é o produto</h3><p>Não há servidor, banco, autenticação real, cobrança, impressão física, WhatsApp ou entrega. O estado vive no navegador e é apagado ao recomeçar.</p></div>
+        <div class="card"><h3>Não é prova de integração</h3><p>Pix, cartão, impressora, iFood e fiscal aparecem como simulação ou pendência. Nenhuma credencial real é usada.</p></div>
+        <div class="card"><h3>Não é validação jurídica</h3><p>LGPD, NFC-e e a natureza promocional dos Pastéis exigem profissional habilitado. O dossiê propõe controles, não declara conformidade.</p></div>
+        <div class="card"><h3>Não é o cardápio real</h3><p>Nomes, preços, receitas e avaliações são sintéticos. O endereço, telefone e horário são públicos e estão marcados como tal.</p></div>
+      </div>
+
+      <h2 id="decisoes">Seis decisões que organizam o projeto</h2>
+      <ol>
+        <li><strong>Uma base, vários clientes.</strong> Marca, cardápio, taxas e tema são registro; o código é o mesmo. O Studio cria e publica sem fork.</li>
+        <li><strong>O pedido é o eixo.</strong> Catálogo, pagamento, cozinha, entrega, estoque, fidelidade e financeiro giram em volta do mesmo pedido.</li>
+        <li><strong>Servidor manda no preço.</strong> A vitrine recalcula tudo a partir do catálogo; o navegador não define total, desconto ou saldo.</li>
+        <li><strong>Pagamento e operação são estados separados.</strong> Pedido cancelado não é reembolso; pagamento aprovado não é produção.</li>
+        <li><strong>Recompensa só com validação.</strong> Pastéis, pontos e jogo passam por livro-razão, limite e auditoria.</li>
+        <li><strong>Demonstração não vira promessa.</strong> O que não foi testado fica como pendente, com dependência e impacto.</li>
+      </ol>
+
+      <p class="pullquote">“O que o cliente vê é uma noite de pastelaria. O que a casa opera é um sistema de pedido, produção, entrega e caixa.”</p>
+
+      <h2 id="perguntas">Perguntas que bloqueiam a próxima fase</h2>
+      <table>
+        <thead><tr><th>Tema</th><th>Pergunta</th><th>Por que bloqueia</th></tr></thead>
+        <tbody>
+          <tr><td>Operação</td><td>Qual é o cardápio real, com ficha técnica, rendimento e preço?</td><td>Sem isso não há CMV, estoque ou margem confiáveis.</td></tr>
+          <tr><td>Entrega</td><td>Quais bairros, taxas, pedido mínimo e distância máxima?</td><td>Define checkout, frete e promessa de prazo.</td></tr>
+          <tr><td>Pagamento</td><td>Qual provedor, taxa e prazo de liquidação?</td><td>Define conciliação, repasse e custo variável.</td></tr>
+          <tr><td>Fiscal</td><td>NFC-e é obrigatória para o regime e o município? Quem emite?</td><td>Bloqueia lançamento comercial com nota.</td></tr>
+          <tr><td>Equipamento</td><td>Qual impressora, tablet e tela a operação já tem?</td><td>Compatibilidade não se presume por protocolo.</td></tr>
+          <tr><td>Pastéis</td><td>Qual a regra promocional, expiração e tratamento jurídico?</td><td>Moeda virtual não se cria sem validação.</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="como-ler">Como ler os estados de evidência</h2>
+      <p><span class="state state--confirmed">Confirmado</span> documentação ou evidência direta. <span class="state state--valid">Validado</span> teste, reprodução ou demonstração. <span class="state state--proposal">Proposta</span> solução ainda não aprovada. <span class="state state--hypothesis">Hipótese</span> interpretação a investigar. <span class="state state--pending">Pendente</span> depende de informação ou decisão. <span class="state state--blocked">Bloqueado</span> impedimento técnico, jurídico ou de acesso.</p>
+
+      <div class="callout"><strong>Próxima ação concreta:</strong> validar com a casa o cardápio real, os bairros de entrega e o equipamento existente. Em paralelo, escolher o provedor de pagamento e abrir a consulta fiscal com o contador. Só depois faz sentido começar o backend de produção.</div>
+
+      <p class="mono" style="margin-top:2rem;font-size:.62rem;color:var(--muted)">Documento vivo · versão 1.0 · atualizado em 02/12/2026 · autor: equipe de produto técnica</p>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <span>Pastel do Zappa · dossiê do ecossistema</span>
+      <span><a href="demo/index.html" data-vitrine-link>Abrir a vitrine</a> · <a href="fontes.html">Fontes</a></span>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,1075 @@
+{
+  "slug": "zappa",
+  "status": "published",
+  "vertical": "pastelaria",
+  "theme": "fogo",
+  "dataVersion": 6,
+  "brand": {
+    "name": "Pastel do Zappa",
+    "short": "Zappa",
+    "descriptor": "Pastelaria de feira",
+    "tagline": "A melhor de Guaratinguetá",
+    "subtagline": "Massa fina, recheio até a borda e caldo de cana gelado. Do Pedregulho para a cidade.",
+    "phone": "+55 12 99708-2581",
+    "whatsapp": "5512997082581",
+    "instagram": "@pasteldozappa",
+    "address": "R. Guaranís, 471",
+    "district": "Pedregulho",
+    "city": "Guaratinguetá",
+    "state": "SP",
+    "zip": "12515-130",
+    "coords": [
+      -22.8011447,
+      -45.1985412
+    ],
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Pastel+do+Zappa+Guaratingueta",
+    "accent": "#d63b26",
+    "accent2": "#e3a12a",
+    "mark": "Z",
+    "rating": 4.8,
+    "reviews": 347,
+    "publicNote": "Endereço, telefone, nota e horário são dados públicos do estabelecimento, conferidos em dezembro de 2026. Cardápio e preços são demonstrativos.",
+    "orderPrefix": "ZP",
+    "article": "do"
+  },
+  "seo": {
+    "title": "Pastel do Zappa · pastel de feira em Guaratinguetá",
+    "description": "Massa fina, recheio até a borda e caldo de cana. Peça no site, acompanhe na cozinha e receba em casa. Demonstração funcional do ecossistema Pastel do Zappa."
+  },
+  "operation": {
+    "timezone": "America/Sao_Paulo",
+    "hours": [
+      {
+        "day": 0,
+        "label": "Domingo",
+        "open": "17:00",
+        "close": "23:30"
+      },
+      {
+        "day": 1,
+        "label": "Segunda",
+        "open": "17:00",
+        "close": "23:30"
+      },
+      {
+        "day": 2,
+        "label": "Terça",
+        "open": null,
+        "close": null
+      },
+      {
+        "day": 3,
+        "label": "Quarta",
+        "open": "17:00",
+        "close": "23:30"
+      },
+      {
+        "day": 4,
+        "label": "Quinta",
+        "open": "17:00",
+        "close": "23:30"
+      },
+      {
+        "day": 5,
+        "label": "Sexta",
+        "open": "17:00",
+        "close": "23:30"
+      },
+      {
+        "day": 6,
+        "label": "Sábado",
+        "open": "17:00",
+        "close": "23:30"
+      }
+    ],
+    "acceptUntil": "23:00",
+    "prepBaseMin": 18,
+    "deliveryBaseMin": 42,
+    "capacity": 10,
+    "maxItemsPerSlot": 24,
+    "minOrder": 25,
+    "freeDeliveryAbove": 90,
+    "demoOpen": true,
+    "pause": {
+      "active": false,
+      "reason": ""
+    },
+    "modes": [
+      {
+        "id": "entrega",
+        "label": "Entrega",
+        "hint": "Pedregulho e região"
+      },
+      {
+        "id": "retirada",
+        "label": "Retirada",
+        "hint": "Balcão, sem taxa"
+      },
+      {
+        "id": "mesa",
+        "label": "Na mesa",
+        "hint": "Consumo no local"
+      }
+    ],
+    "payments": [
+      {
+        "id": "pix",
+        "label": "Pix",
+        "hint": "Confirmação na hora"
+      },
+      {
+        "id": "cartao",
+        "label": "Cartão na entrega",
+        "hint": "Crédito ou débito"
+      },
+      {
+        "id": "dinheiro",
+        "label": "Dinheiro",
+        "hint": "Informe o troco"
+      }
+    ],
+    "zones": [
+      {
+        "id": "pedregulho",
+        "name": "Pedregulho",
+        "fee": 5,
+        "eta": 32,
+        "min": 25,
+        "coords": [
+          -22.801145,
+          -45.198541
+        ],
+        "radius": 280
+      },
+      {
+        "id": "centro",
+        "name": "Centro",
+        "fee": 7,
+        "eta": 38,
+        "min": 30,
+        "coords": [
+          -22.797345,
+          -45.199741
+        ],
+        "radius": 320
+      },
+      {
+        "id": "vila-brasil",
+        "name": "Vila Brasil",
+        "fee": 8,
+        "eta": 42,
+        "min": 35,
+        "coords": [
+          -22.804345,
+          -45.193341
+        ],
+        "radius": 360
+      },
+      {
+        "id": "sao-benedito",
+        "name": "São Benedito",
+        "fee": 9,
+        "eta": 45,
+        "min": 35,
+        "coords": [
+          -22.795645,
+          -45.206041
+        ],
+        "radius": 400
+      },
+      {
+        "id": "jardim-do-vale",
+        "name": "Jardim do Vale",
+        "fee": 10,
+        "eta": 48,
+        "min": 40,
+        "coords": [
+          -22.808345,
+          -45.194741
+        ],
+        "radius": 440
+      }
+    ],
+    "tables": [
+      {
+        "number": 1,
+        "seats": 2,
+        "area": "calçada"
+      },
+      {
+        "number": 2,
+        "seats": 2,
+        "area": "calçada"
+      },
+      {
+        "number": 3,
+        "seats": 4,
+        "area": "salão"
+      },
+      {
+        "number": 4,
+        "seats": 4,
+        "area": "salão"
+      },
+      {
+        "number": 5,
+        "seats": 4,
+        "area": "salão"
+      },
+      {
+        "number": 6,
+        "seats": 6,
+        "area": "salão"
+      },
+      {
+        "number": 7,
+        "seats": 2,
+        "area": "balcão"
+      },
+      {
+        "number": 8,
+        "seats": 2,
+        "area": "balcão"
+      }
+    ]
+  },
+  "menu": {
+    "categories": [
+      {
+        "id": "classicos",
+        "name": "Clássicos da casa",
+        "desc": "O pastel de feira que fez o nome."
+      },
+      {
+        "id": "especiais",
+        "name": "Especiais",
+        "desc": "Recheios maiores, mesmo capricho."
+      },
+      {
+        "id": "doces",
+        "name": "Doces",
+        "desc": "Para fechar a noite."
+      },
+      {
+        "id": "combos",
+        "name": "Combos",
+        "desc": "Pastel, caldo e companhia."
+      },
+      {
+        "id": "porcoes",
+        "name": "Porções",
+        "desc": "Para dividir na mesa."
+      },
+      {
+        "id": "bebidas",
+        "name": "Bebidas",
+        "desc": "Geladas, como deve ser."
+      }
+    ],
+    "items": [
+      {
+        "id": "zappa-carne",
+        "name": "Zappa de Carne",
+        "category": "classicos",
+        "desc": "Carne moída temperada, azeitona, ovo e cebola. O recheio vai até a borda.",
+        "price": 16,
+        "compareAt": 18,
+        "badge": "mais pedido",
+        "tags": [
+          "carne",
+          "ovo"
+        ],
+        "available": true,
+        "featured": true,
+        "prepMin": 8,
+        "allergens": [
+          "glúten",
+          "ovo",
+          "leite"
+        ],
+        "image": "assets/img/produto-carne.webp",
+        "sizes": [
+          {
+            "id": "inteiro",
+            "name": "Inteiro",
+            "delta": 0
+          },
+          {
+            "id": "mini",
+            "name": "Mini",
+            "delta": -4
+          }
+        ],
+        "extras": [
+          {
+            "id": "queijo",
+            "name": "Queijo extra",
+            "price": 3
+          },
+          {
+            "id": "catupiry",
+            "name": "Catupiry",
+            "price": 3
+          },
+          {
+            "id": "ovo",
+            "name": "Ovo extra",
+            "price": 2
+          }
+        ],
+        "removable": [
+          "Azeitona",
+          "Cebola",
+          "Ovo"
+        ]
+      },
+      {
+        "id": "queijo",
+        "name": "Queijo & Orégano",
+        "category": "classicos",
+        "desc": "Mussarela derretida, orégano e uma massa que estala. Simples de propósito.",
+        "price": 14,
+        "badge": "vegetariano",
+        "tags": [
+          "queijo",
+          "vegetariano"
+        ],
+        "available": true,
+        "featured": true,
+        "prepMin": 7,
+        "allergens": [
+          "glúten",
+          "leite"
+        ],
+        "image": "assets/img/produto-queijo.webp",
+        "sizes": [
+          {
+            "id": "inteiro",
+            "name": "Inteiro",
+            "delta": 0
+          },
+          {
+            "id": "mini",
+            "name": "Mini",
+            "delta": -4
+          }
+        ],
+        "extras": [
+          {
+            "id": "catupiry",
+            "name": "Catupiry",
+            "price": 3
+          },
+          {
+            "id": "goiabada",
+            "name": "Goiabada",
+            "price": 2
+          }
+        ],
+        "removable": [
+          "Orégano"
+        ]
+      },
+      {
+        "id": "frango-catupiry",
+        "name": "Frango com Catupiry",
+        "category": "classicos",
+        "desc": "Frango desfiado, catupiry e cheiro verde. O favorito de quem pede toda quinta.",
+        "price": 17,
+        "badge": "da casa",
+        "tags": [
+          "frango",
+          "catupiry"
+        ],
+        "available": true,
+        "featured": false,
+        "prepMin": 8,
+        "allergens": [
+          "glúten",
+          "leite"
+        ],
+        "image": "assets/img/produto-cesta.webp",
+        "sizes": [
+          {
+            "id": "inteiro",
+            "name": "Inteiro",
+            "delta": 0
+          },
+          {
+            "id": "mini",
+            "name": "Mini",
+            "delta": -4
+          }
+        ],
+        "extras": [
+          {
+            "id": "queijo",
+            "name": "Queijo extra",
+            "price": 3
+          },
+          {
+            "id": "milho",
+            "name": "Milho",
+            "price": 2
+          }
+        ],
+        "removable": [
+          "Cheiro verde"
+        ]
+      },
+      {
+        "id": "palmito",
+        "name": "Palmito da Casa",
+        "category": "especiais",
+        "desc": "Palmito em rodelas, queijo e um toque de limão. Feito na hora, sem pressa.",
+        "price": 18,
+        "tags": [
+          "palmito",
+          "vegetariano"
+        ],
+        "available": true,
+        "featured": false,
+        "prepMin": 9,
+        "allergens": [
+          "glúten",
+          "leite"
+        ],
+        "image": "assets/img/produto-cesta.webp",
+        "sizes": [
+          {
+            "id": "inteiro",
+            "name": "Inteiro",
+            "delta": 0
+          }
+        ],
+        "extras": [
+          {
+            "id": "catupiry",
+            "name": "Catupiry",
+            "price": 3
+          },
+          {
+            "id": "queijo",
+            "name": "Queijo extra",
+            "price": 3
+          }
+        ],
+        "removable": [
+          "Limão"
+        ]
+      },
+      {
+        "id": "calabresa",
+        "name": "Calabresa Acebolada",
+        "category": "especiais",
+        "desc": "Calabresa fatiada, cebola na chapa e queijo. Para quem gosta de barulho na mordida.",
+        "price": 16,
+        "tags": [
+          "calabresa"
+        ],
+        "available": true,
+        "featured": false,
+        "prepMin": 8,
+        "allergens": [
+          "glúten",
+          "leite"
+        ],
+        "image": "assets/img/produto-cesta.webp",
+        "sizes": [
+          {
+            "id": "inteiro",
+            "name": "Inteiro",
+            "delta": 0
+          },
+          {
+            "id": "mini",
+            "name": "Mini",
+            "delta": -4
+          }
+        ],
+        "extras": [
+          {
+            "id": "queijo",
+            "name": "Queijo extra",
+            "price": 3
+          }
+        ],
+        "removable": [
+          "Cebola"
+        ]
+      },
+      {
+        "id": "camarao",
+        "name": "Camarão na Chapa",
+        "category": "especiais",
+        "desc": "Camarão refogado, catupiry e cheiro verde. Produção limitada por noite.",
+        "price": 24,
+        "badge": "limitado",
+        "tags": [
+          "camarão",
+          "frutos do mar"
+        ],
+        "available": true,
+        "featured": true,
+        "prepMin": 11,
+        "allergens": [
+          "glúten",
+          "leite",
+          "frutos do mar"
+        ],
+        "image": "assets/img/produto-camarao.webp",
+        "sizes": [
+          {
+            "id": "inteiro",
+            "name": "Inteiro",
+            "delta": 0
+          }
+        ],
+        "extras": [
+          {
+            "id": "catupiry",
+            "name": "Catupiry",
+            "price": 3
+          }
+        ],
+        "removable": [
+          "Cheiro verde"
+        ]
+      },
+      {
+        "id": "pizza",
+        "name": "Pizza de Feira",
+        "category": "especiais",
+        "desc": "Mussarela, presunto, tomate e orégano. O pastel que virou pizza sem perder a massa.",
+        "price": 16,
+        "tags": [
+          "presunto",
+          "queijo"
+        ],
+        "available": true,
+        "featured": false,
+        "prepMin": 8,
+        "allergens": [
+          "glúten",
+          "leite"
+        ],
+        "image": "assets/img/produto-cesta.webp",
+        "sizes": [
+          {
+            "id": "inteiro",
+            "name": "Inteiro",
+            "delta": 0
+          },
+          {
+            "id": "mini",
+            "name": "Mini",
+            "delta": -4
+          }
+        ],
+        "extras": [
+          {
+            "id": "catupiry",
+            "name": "Catupiry",
+            "price": 3
+          }
+        ],
+        "removable": [
+          "Tomate",
+          "Orégano"
+        ]
+      },
+      {
+        "id": "romeu-julieta",
+        "name": "Romeu e Julieta",
+        "category": "doces",
+        "desc": "Queijo fresco com goiabada derretida. Salgado e doce na mesma mordida.",
+        "price": 15,
+        "tags": [
+          "doce",
+          "vegetariano"
+        ],
+        "available": true,
+        "featured": false,
+        "prepMin": 7,
+        "allergens": [
+          "glúten",
+          "leite"
+        ],
+        "image": "assets/img/produto-doce.webp",
+        "sizes": [
+          {
+            "id": "inteiro",
+            "name": "Inteiro",
+            "delta": 0
+          }
+        ],
+        "extras": [],
+        "removable": []
+      },
+      {
+        "id": "banana-doce-leite",
+        "name": "Banana com Doce de Leite",
+        "category": "doces",
+        "desc": "Banana, canela e doce de leite. Uma sobremesa dentro da massa.",
+        "price": 15,
+        "tags": [
+          "doce",
+          "vegetariano"
+        ],
+        "available": true,
+        "featured": false,
+        "prepMin": 7,
+        "allergens": [
+          "glúten",
+          "leite"
+        ],
+        "image": "assets/img/produto-doce.webp",
+        "sizes": [
+          {
+            "id": "inteiro",
+            "name": "Inteiro",
+            "delta": 0
+          }
+        ],
+        "extras": [],
+        "removable": [
+          "Canela"
+        ]
+      },
+      {
+        "id": "combo-garagem",
+        "name": "Combo Garagem",
+        "category": "combos",
+        "desc": "Zappa de Carne + Queijo & Orégano + caldo de cana 300 ml.",
+        "price": 39,
+        "compareAt": 44,
+        "badge": "economize R$ 5",
+        "tags": [
+          "combo"
+        ],
+        "available": true,
+        "featured": true,
+        "prepMin": 14,
+        "allergens": [
+          "glúten",
+          "leite",
+          "ovo"
+        ],
+        "image": "assets/img/galeria-2.webp",
+        "sizes": [],
+        "extras": [],
+        "removable": [],
+        "components": [
+          {
+            "itemId": "zappa-carne",
+            "qty": 1
+          },
+          {
+            "itemId": "queijo",
+            "qty": 1
+          },
+          {
+            "itemId": "caldo-cana",
+            "qty": 1
+          }
+        ]
+      },
+      {
+        "id": "combo-familia",
+        "name": "Combo Família",
+        "category": "combos",
+        "desc": "Três Zappa de Carne + três Queijo & Orégano + quatro caldos de cana 300 ml.",
+        "price": 109,
+        "compareAt": 128,
+        "badge": "mesa cheia",
+        "tags": [
+          "combo",
+          "família"
+        ],
+        "available": true,
+        "featured": false,
+        "prepMin": 22,
+        "allergens": [
+          "glúten",
+          "leite",
+          "ovo"
+        ],
+        "image": "assets/img/galeria-1.webp",
+        "sizes": [],
+        "extras": [],
+        "removable": [],
+        "components": [
+          {
+            "itemId": "zappa-carne",
+            "qty": 3
+          },
+          {
+            "itemId": "queijo",
+            "qty": 3
+          },
+          {
+            "itemId": "caldo-cana",
+            "qty": 4
+          }
+        ]
+      },
+      {
+        "id": "batata-rustica",
+        "name": "Batata Rústica",
+        "category": "porcoes",
+        "desc": "500 g, casca crocante, alecrim e sal grosso.",
+        "price": 24,
+        "tags": [
+          "porção",
+          "vegetariano"
+        ],
+        "available": true,
+        "featured": false,
+        "prepMin": 12,
+        "allergens": [],
+        "image": "assets/img/produto-prato.webp",
+        "sizes": [],
+        "extras": [],
+        "removable": [
+          "Alecrim"
+        ]
+      },
+      {
+        "id": "mandioca",
+        "name": "Mandioca na Chapa",
+        "category": "porcoes",
+        "desc": "500 g de mandioca cozida e dourada na chapa, com alho e sal.",
+        "price": 22,
+        "tags": [
+          "porção",
+          "vegetariano"
+        ],
+        "available": true,
+        "featured": false,
+        "prepMin": 12,
+        "allergens": [],
+        "image": "assets/img/produto-prato.webp",
+        "sizes": [],
+        "extras": [],
+        "removable": []
+      },
+      {
+        "id": "caldo-cana",
+        "name": "Caldo de Cana",
+        "category": "bebidas",
+        "desc": "300 ml, moído na hora, com gelo. O par natural do pastel.",
+        "price": 8,
+        "tags": [
+          "bebida"
+        ],
+        "available": true,
+        "featured": false,
+        "prepMin": 2,
+        "allergens": [],
+        "image": "assets/img/produto-caldo.webp",
+        "sizes": [
+          {
+            "id": "300",
+            "name": "300 ml",
+            "delta": 0
+          },
+          {
+            "id": "500",
+            "name": "500 ml",
+            "delta": 3
+          }
+        ],
+        "extras": [],
+        "removable": [
+          "Gelo"
+        ]
+      },
+      {
+        "id": "laranjada",
+        "name": "Laranjada",
+        "category": "bebidas",
+        "desc": "400 ml de laranja espremida na hora, sem açúcar.",
+        "price": 10,
+        "tags": [
+          "bebida"
+        ],
+        "available": true,
+        "featured": false,
+        "prepMin": 3,
+        "allergens": [],
+        "image": "assets/img/produto-caldo.webp",
+        "sizes": [],
+        "extras": [],
+        "removable": []
+      },
+      {
+        "id": "refrigerante",
+        "name": "Refrigerante lata",
+        "category": "bebidas",
+        "desc": "350 ml. Cola, guaraná ou laranja.",
+        "price": 7,
+        "tags": [
+          "bebida"
+        ],
+        "available": true,
+        "featured": false,
+        "prepMin": 1,
+        "allergens": [],
+        "image": "assets/img/produto-caldo.webp",
+        "sizes": [],
+        "extras": [],
+        "removable": []
+      },
+      {
+        "id": "agua",
+        "name": "Água mineral",
+        "category": "bebidas",
+        "desc": "500 ml, sem gás.",
+        "price": 4,
+        "tags": [
+          "bebida"
+        ],
+        "available": true,
+        "featured": false,
+        "prepMin": 1,
+        "allergens": [],
+        "image": "assets/img/produto-caldo.webp",
+        "sizes": [],
+        "extras": [],
+        "removable": []
+      }
+    ]
+  },
+  "coupons": [
+    {
+      "code": "ZAPPA10",
+      "type": "percent",
+      "value": 10,
+      "min": 40,
+      "maxUses": 100,
+      "used": 34,
+      "active": true,
+      "expiresAt": "2027-12-31",
+      "label": "10% no pedido",
+      "rule": "Válido em pedidos acima de R$ 40. Não cumulativo."
+    },
+    {
+      "code": "FRETEZERO",
+      "type": "free_delivery",
+      "value": 0,
+      "min": 50,
+      "maxUses": 200,
+      "used": 18,
+      "active": true,
+      "expiresAt": "2027-06-30",
+      "label": "Frete grátis",
+      "rule": "Entrega em Guaratinguetá, pedido mínimo R$ 50."
+    },
+    {
+      "code": "PASTEL5",
+      "type": "fixed",
+      "value": 5,
+      "min": 35,
+      "maxUses": 50,
+      "used": 12,
+      "active": true,
+      "expiresAt": "2027-03-31",
+      "label": "R$ 5 de desconto",
+      "rule": "Um uso por cliente."
+    }
+  ],
+  "missions": [
+    {
+      "id": "m-first",
+      "title": "Primeira mordida",
+      "desc": "Faça seu primeiro pedido no site.",
+      "metric": "orders",
+      "goal": 1,
+      "rewardPasteis": 30,
+      "rewardPoints": 50,
+      "progress": 1,
+      "status": "concluida"
+    },
+    {
+      "id": "m-night",
+      "title": "Madrugada do Zappa",
+      "desc": "Peça depois das 22h em qualquer dia aberto.",
+      "metric": "night",
+      "goal": 1,
+      "rewardPasteis": 50,
+      "rewardPoints": 80,
+      "progress": 0,
+      "status": "ativa"
+    },
+    {
+      "id": "m-game",
+      "title": "Corrida do Zappa",
+      "desc": "Jogue uma rodada e marque pelo menos 300 pontos.",
+      "metric": "game",
+      "goal": 1,
+      "rewardPasteis": 20,
+      "rewardPoints": 30,
+      "progress": 0,
+      "status": "ativa"
+    },
+    {
+      "id": "m-share",
+      "title": "Traga um amigo",
+      "desc": "Compartilhe seu cupom e ganhe quando o amigo pedir.",
+      "metric": "share",
+      "goal": 1,
+      "rewardPasteis": 100,
+      "rewardPoints": 150,
+      "progress": 0,
+      "status": "ativa"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "rw-10",
+      "title": "R$ 10 de desconto",
+      "desc": "Cupom para usar no próximo pedido.",
+      "cost": 100,
+      "currency": "pasteis",
+      "type": "coupon",
+      "value": 10,
+      "min": 30,
+      "active": true
+    },
+    {
+      "id": "rw-pastel",
+      "title": "Pastel clássico grátis",
+      "desc": "Um Zappa de Carne ou Queijo & Orégano.",
+      "cost": 250,
+      "currency": "pasteis",
+      "type": "product",
+      "value": 16,
+      "min": 0,
+      "active": true
+    },
+    {
+      "id": "rw-combo",
+      "title": "Combo Garagem",
+      "desc": "Dois pastéis e um caldo de cana.",
+      "cost": 400,
+      "currency": "pasteis",
+      "type": "product",
+      "value": 39,
+      "min": 0,
+      "active": true
+    },
+    {
+      "id": "rw-points-pastel",
+      "title": "Pastel com 300 pontos",
+      "desc": "Troque pontos do clube por um pastel clássico.",
+      "cost": 300,
+      "currency": "points",
+      "type": "product",
+      "value": 16,
+      "min": 0,
+      "active": true
+    },
+    {
+      "id": "rw-points-combo",
+      "title": "Combo com 800 pontos",
+      "desc": "Combo Garagem para duas pessoas.",
+      "cost": 800,
+      "currency": "points",
+      "type": "product",
+      "value": 39,
+      "min": 0,
+      "active": true
+    }
+  ],
+  "game": {
+    "duration": 60,
+    "maxScorePerSecond": 45,
+    "dailyRewardCap": 80,
+    "attemptsPerDay": 10,
+    "missions": [
+      {
+        "id": "g-300",
+        "title": "Chegue aos 300",
+        "desc": "Marque 300 pontos em uma rodada.",
+        "goal": 300,
+        "rewardPasteis": 20
+      },
+      {
+        "id": "g-coins",
+        "title": "Colete 25 pastéis",
+        "desc": "Pegue 25 pastéis dourados na mesma rodada.",
+        "goal": 25,
+        "rewardPasteis": 15
+      },
+      {
+        "id": "g-run",
+        "title": "Uma rodada por dia",
+        "desc": "Jogue pelo menos uma vez hoje.",
+        "goal": 1,
+        "rewardPasteis": 10
+      }
+    ],
+    "leaderboard": [
+      {
+        "name": "Emerson",
+        "score": 862,
+        "at": "2026-11-30T21:14:00-03:00"
+      },
+      {
+        "name": "Ana",
+        "score": 744,
+        "at": "2026-11-30T20:02:00-03:00"
+      },
+      {
+        "name": "Ruan",
+        "score": 631,
+        "at": "2026-11-29T22:31:00-03:00"
+      },
+      {
+        "name": "Marina",
+        "score": 488,
+        "at": "2026-11-28T21:45:00-03:00"
+      },
+      {
+        "name": "Bia",
+        "score": 402,
+        "at": "2026-11-27T20:18:00-03:00"
+      }
+    ]
+  },
+  "reviews": [
+    {
+      "id": "rv-1",
+      "name": "Cliente do Pedregulho",
+      "rating": 5,
+      "text": "Massa sequinha e recheio até a borda. O caldo de cana veio gelado e o pedido chegou antes do previsto.",
+      "at": "2026-11-22",
+      "source": "avaliação sintética"
+    },
+    {
+      "id": "rv-2",
+      "name": "Cliente do Centro",
+      "rating": 5,
+      "text": "Pedi pelo site, acompanhei a produção e recebi o código de entrega. Simples e rápido.",
+      "at": "2026-11-18",
+      "source": "avaliação sintética"
+    },
+    {
+      "id": "rv-3",
+      "name": "Cliente da Vila Brasil",
+      "rating": 4,
+      "text": "O camarão é o melhor da região. Só demorou um pouco na sexta, mas avisaram no acompanhamento.",
+      "at": "2026-11-09",
+      "source": "avaliação sintética"
+    }
+  ],
+  "demo": {
+    "note": "Demonstração funcional com dados sintéticos. Nenhum pagamento, impressão, mensagem ou entrega é real.",
+    "menuDisclaimer": "Cardápio e preços demonstrativos. O cardápio real do Pastel do Zappa deve ser confirmado com a casa.",
+    "highlights": [
+      "Pedido do site cai na cozinha em tempo real neste navegador.",
+      "Estoque, pontos, Pastéis e financeiro saem do mesmo pedido.",
+      "O jogo concede recompensa validada, não um saldo enviado pelo cliente."
+    ]
+  }
+}
